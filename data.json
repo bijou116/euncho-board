@@ -1,0 +1,848 @@
+{
+  "schemaVersion": 1,
+  "owner": "신은총",
+  "appName": "은쵸 보드",
+  "updatedAt": "2026-12-02T14:40:55+09:00",
+  "updatedLabel": "12월 2일 (수) 오후 2시 40분",
+  "nextUpdateLabel": "내일 아침 브리핑에 맞춰 다시 채워질 거예요",
+  "weather": {
+    "place": "부산진구",
+    "nowC": 19,
+    "highC": 19,
+    "lowC": 8,
+    "condition": "흐림",
+    "note": "밤부터 비 · 밤 강수 80%",
+    "air": "미세먼지 PM2.5 45㎍/㎥ 나쁨",
+    "attributionHtml": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)",
+    "airAttributionHtml": "[AirKorea · 한국환경공단](https://www.airkorea.co.kr/)"
+  },
+  "summary": [
+    {
+      "id": "due",
+      "label": "이번 주 마감",
+      "value": "auto",
+      "auto": "due7",
+      "unit": "건",
+      "sub": "가장 급한 건 12/3 17:00 취업지원센터 근로"
+    },
+    {
+      "id": "survey",
+      "label": "기프티콘 설문",
+      "value": "15",
+      "unit": "건 응모",
+      "sub": "다음 발표 12/9 · 대기 1건"
+    },
+    {
+      "id": "point",
+      "label": "네이버페이",
+      "value": "1,733",
+      "unit": "원",
+      "sub": "12월 +329원"
+    },
+    {
+      "id": "parcel",
+      "label": "배송 중",
+      "value": "0",
+      "unit": "건",
+      "sub": "쿠팡·지그재그·11번가 연결 대기"
+    }
+  ],
+  "categories": [
+    {
+      "id": "desk",
+      "icon": "💻",
+      "name": "장학·근로",
+      "short": "장학",
+      "color": "#8E74C9",
+      "blurb": "장학금·국가근로·청년 지원",
+      "object": "책상"
+    },
+    {
+      "id": "gift",
+      "icon": "🎁",
+      "name": "기프티콘 설문",
+      "short": "설문",
+      "color": "#D0748F",
+      "blurb": "공공기관 설문 응모",
+      "object": "선물상자"
+    },
+    {
+      "id": "coin",
+      "icon": "💰",
+      "name": "네이버페이",
+      "short": "포인트",
+      "color": "#C08A2E",
+      "blurb": "매일 오전 10시 적립",
+      "object": "돼지저금통"
+    },
+    {
+      "id": "beauty",
+      "icon": "💄",
+      "name": "뷰티 샘플",
+      "short": "뷰티",
+      "color": "#C4749A",
+      "blurb": "무료샘플·체험단",
+      "object": "화장대"
+    },
+    {
+      "id": "parcel",
+      "icon": "📦",
+      "name": "택배·쇼핑",
+      "short": "택배",
+      "color": "#9A7B5A",
+      "blurb": "배송·리뷰·카드",
+      "object": "택배 상자"
+    },
+    {
+      "id": "window",
+      "icon": "🌿",
+      "name": "관심사",
+      "short": "관심사",
+      "color": "#5E9C7C",
+      "blurb": "부업·클립·방학 계획",
+      "object": "창문"
+    }
+  ],
+  "items": [
+    {
+      "id": "dit-work-career",
+      "cat": "desk",
+      "status": "progress",
+      "title": "동계방학 취업지원센터 국가근로",
+      "meta": "방문접수 · 1명 · 진리관 1층 051-860-3075",
+      "deadline": "2026-12-03T17:00:00+09:00",
+      "deadlineLabel": "12/3(목) 17:00",
+      "note": "2026-2학기 국가근로 신청자 중 소득 9분위 이내·직전학기 백분위 70점 이상. 근로는 12/22부터, 결과는 12/4 이후 개별 통보.",
+      "url": "https://www.dit.ac.kr/kr/index.php?pCode=scholarship&mode=view&idx=17936",
+      "tags": [
+        "근로",
+        "교내",
+        "마감임박"
+      ]
+    },
+    {
+      "id": "dit-work-library",
+      "cat": "desk",
+      "status": "progress",
+      "title": "동계방학 도서관 국가근로",
+      "meta": "12/1~12/7 09:00~17:00 방문 · 1명",
+      "deadline": "2026-12-07T17:00:00+09:00",
+      "deadlineLabel": "12/7(월) 17:00",
+      "note": "정보관 3층 도서관 아레테홀 051-860-3063. 성적 70점 이상·소득 0~9구간, 근로는 12/22~2027-02-28.",
+      "url": "https://www.dit.ac.kr/kr/index.php?pCode=scholarship&mode=view&idx=17943",
+      "tags": [
+        "근로",
+        "교내"
+      ]
+    },
+    {
+      "id": "natl-scholarship-2027",
+      "cat": "desk",
+      "status": "progress",
+      "title": "2027-1학기 국가장학금 1차",
+      "meta": "11/24~1/7 18:00 · 가구원 동의도 같은 날까지",
+      "deadline": "2027-01-07T18:00:00+09:00",
+      "deadlineLabel": "1/7(목) 18:00",
+      "note": "재학생은 1차 신청이 원칙이야. 소득분위가 나와야 교내 후지급·우선감면 장학금도 받을 수 있어.",
+      "url": "https://www.dit.ac.kr/kr/index.php?pCode=scholarship&mode=view&idx=17926",
+      "tags": [
+        "국가장학금",
+        "필수"
+      ]
+    },
+    {
+      "id": "natl-work-2027",
+      "cat": "desk",
+      "status": "progress",
+      "title": "2027-1학기 국가근로장학금 1차",
+      "meta": "11/24~1/7 18:00 · 서류·가구원 동의 ~1/14",
+      "deadline": "2027-01-07T18:00:00+09:00",
+      "deadlineLabel": "1/7(목) 18:00",
+      "note": "서류와 가구원 동의는 2027-01-14 18:00까지. 방학 근로를 이어가려면 같이 신청해야 해.",
+      "url": "https://www.dit.ac.kr/kr/index.php?pCode=scholarship&mode=view&idx=17918",
+      "tags": [
+        "국가근로"
+      ]
+    },
+    {
+      "id": "culture-pass",
+      "cat": "desk",
+      "status": "waiting",
+      "title": "청년 문화예술패스 (경남 2회차)",
+      "meta": "비수도권 20만 원 · 결제 12/31까지",
+      "deadline": "2026-12-10T23:59:00+09:00",
+      "deadlineLabel": "12/10(목)",
+      "note": "통영 주민등록 기준으로 신청해. 사이트 회원가입+본인인증이 남아 있어(네이버 간편로그인은 '등록된 계정 없음') 내가 끝낼 수 없는 단계야.",
+      "url": "https://youthculturepass.or.kr/",
+      "tags": [
+        "청년지원",
+        "본인인증 필요"
+      ]
+    },
+    {
+      "id": "food-voucher",
+      "cat": "desk",
+      "status": "waiting",
+      "title": "농식품 바우처",
+      "meta": "생계급여 수급 청년 가구 · 12/11 마감",
+      "deadline": "2026-12-11T23:59:00+09:00",
+      "deadlineLabel": "12/11(금)",
+      "note": "수급 가구인지 확인이 필요해. 맞다면 평일 09:00~18:00 ARS 1551-0857 또는 주민센터 방문.",
+      "url": "https://www.foodvoucher.go.kr/",
+      "tags": [
+        "청년지원",
+        "확인 필요"
+      ]
+    },
+    {
+      "id": "dit-outside-work",
+      "cat": "desk",
+      "status": "waiting",
+      "title": "동계방학 교외근로 1차 (51개 기관)",
+      "meta": "신청기간이 공지에 없음 · 학교에 문의",
+      "deadline": null,
+      "deadlineLabel": "기간 미확인",
+      "note": "첨부 현황표에 부산 관공서·병원·복지센터 등 51곳이 있어. 근로기간은 기관별 1월 또는 2월.",
+      "url": "https://www.dit.ac.kr/kr/index.php?pCode=scholarship&mode=view&idx=17939",
+      "tags": [
+        "근로",
+        "교외"
+      ]
+    },
+    {
+      "id": "kosaf-startup-dorm",
+      "cat": "desk",
+      "status": "progress",
+      "title": "한국장학재단 창업기숙사",
+      "meta": "12/22 18:00 마감",
+      "deadline": "2026-12-22T18:00:00+09:00",
+      "deadlineLabel": "12/22(화) 18:00",
+      "note": "창업에 관심 있으면 신청해 볼 만해. 세부 자격은 재단 공고에서 확인해야 해.",
+      "url": null,
+      "tags": [
+        "장학금"
+      ]
+    },
+    {
+      "id": "emons-scholarship",
+      "cat": "desk",
+      "status": "waiting",
+      "title": "에몬스 제19기 장학금",
+      "meta": "12/14 오픈 · 생활비 500만 원",
+      "deadline": null,
+      "deadlineLabel": "12/14(월) 오픈",
+      "note": "최소 1학기 이상 이수한 2027-1학기 재학 예정자가 대상이야. 1학년인 네가 해당하는지 확인이 필요해.",
+      "url": null,
+      "tags": [
+        "장학금",
+        "확인 필요"
+      ]
+    },
+    {
+      "id": "kosaf-talent-camp",
+      "cat": "desk",
+      "status": "progress",
+      "title": "대학생 재능봉사 캠프",
+      "meta": "활동지원금 45.3만 원 · 12/31까지",
+      "deadline": "2026-12-31T23:59:00+09:00",
+      "deadlineLabel": "12/31(목)",
+      "note": "방학 중 재능봉사로 지원금을 받는 프로그램이야. 12/31까지 신청.",
+      "url": null,
+      "tags": [
+        "봉사",
+        "지원금"
+      ]
+    },
+    {
+      "id": "mentoring-scholarship",
+      "cat": "desk",
+      "status": "progress",
+      "title": "대학생 청소년교육지원·멘토링 장학금",
+      "meta": "2027-02-28까지",
+      "deadline": "2027-02-28T23:59:00+09:00",
+      "deadlineLabel": "2027-02-28",
+      "note": "청소년교육지원·다문화·탈북 멘토링 장학금. 시간 날 때 멘토링으로 장학금을 받는 방식이야.",
+      "url": null,
+      "tags": [
+        "장학금",
+        "멘토링"
+      ]
+    },
+    {
+      "id": "cert-fee",
+      "cat": "desk",
+      "status": "progress",
+      "title": "국가기술자격 응시료 50% 감면",
+      "meta": "연 3회 · 상시",
+      "deadline": null,
+      "deadlineLabel": "상시",
+      "note": "물리치료 관련 자격증을 준비할 때 응시료를 반값으로 낼 수 있어.",
+      "url": null,
+      "tags": [
+        "자격증",
+        "상시"
+      ]
+    },
+    {
+      "id": "naeil-baeum",
+      "cat": "desk",
+      "status": "progress",
+      "title": "국민내일배움카드",
+      "meta": "훈련비 300만~500만 원 · 상시",
+      "deadline": null,
+      "deadlineLabel": "상시",
+      "note": "학점은행·자격 과정에 쓸 수 있어. 발급은 HRD-Net에서.",
+      "url": null,
+      "tags": [
+        "훈련",
+        "상시"
+      ]
+    },
+    {
+      "id": "tongyeong-scholarship",
+      "cat": "desk",
+      "status": "done",
+      "title": "통영시 저소득 대학생 장학금",
+      "meta": "11/23 마감",
+      "deadline": "2026-11-23T23:59:00+09:00",
+      "deadlineLabel": "11/23 마감",
+      "note": "이번 학기는 이미 마감됐어. 다음 공고가 나오면 알려줄게.",
+      "url": null,
+      "tags": [
+        "지자체"
+      ]
+    },
+    {
+      "id": "eitc",
+      "cat": "desk",
+      "status": "done",
+      "title": "근로장려금 기한 후 신청",
+      "meta": "12/1 마감",
+      "deadline": "2026-12-01T23:59:00+09:00",
+      "deadlineLabel": "12/1 마감",
+      "note": "2025년 알바 소득이 있었으면 대상이었어. 내년 신청 때 다시 챙기자.",
+      "url": null,
+      "tags": [
+        "지원금"
+      ]
+    },
+    {
+      "id": "sv-women",
+      "cat": "gift",
+      "status": "done",
+      "title": "한국여성인권진흥원",
+      "meta": "여성폭력방지 정책 홍보 인지도 조사",
+      "prize": "음료 교환권 50명",
+      "deadline": "2026-12-01T23:59:00+09:00",
+      "deadlineLabel": "12/1 마감 · 발표 12/2",
+      "note": "응모 완료. 휴대폰 번호까지 제출했어.",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSehYxsXvPt4TRQMThOq_ywiWJ6oC1EaELBfhL8usjs1BL17Ug/viewform",
+      "tags": [
+        "응모완료"
+      ]
+    },
+    {
+      "id": "sv-busan",
+      "cat": "gift",
+      "status": "done",
+      "title": "부산광역시 시민열린마루",
+      "meta": "홈페이지 이용 불편·개선 건의 이벤트",
+      "prize": "동백전 정책지원금 2만 원 · 20명",
+      "deadline": "2026-12-04T23:59:00+09:00",
+      "deadlineLabel": "12/4 마감",
+      "note": "응모 완료. 부산 사는 학생이라 개선 의견을 실제로 쓸 수 있었어.",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSeO4PTjpcqGa30n44hELRmYbi2cw2m9y-cMpUDLK-H_0dGIkQ/viewform",
+      "tags": [
+        "응모완료"
+      ]
+    },
+    {
+      "id": "sv-mois",
+      "cat": "gift",
+      "status": "done",
+      "title": "행정안전부",
+      "meta": "2026년 대표 홈페이지 이용자 만족도 조사",
+      "prize": "모바일 커피 교환권 1만 원 · 200명",
+      "deadline": "2026-12-06T23:59:00+09:00",
+      "deadlineLabel": "12/6 마감",
+      "note": "응모 완료.",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSd4LMJm1UhaoGEOT1J1NcxtWZKHQwBj0FHIHZljujNxkJgoVQ/viewform",
+      "tags": [
+        "응모완료"
+      ]
+    },
+    {
+      "id": "sv-goodprice",
+      "cat": "gift",
+      "status": "done",
+      "title": "행정안전부 착한가격업소",
+      "meta": "착한가격업소·홈페이지 이용자 만족도 설문",
+      "prize": "1만 원 상당 외 · 103명",
+      "deadline": "2026-12-16T23:59:00+09:00",
+      "deadlineLabel": "12/16 마감",
+      "note": "응모 완료.",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSc99EdUa6fRDl_CaspD-U_s2aanCI6pKRCewkIMXSikVtxFAQ/viewform",
+      "tags": [
+        "응모완료"
+      ]
+    },
+    {
+      "id": "sv-drought",
+      "cat": "gift",
+      "status": "done",
+      "title": "국가가뭄정보포털",
+      "meta": "2026년 서비스 만족도 조사",
+      "prize": "갤럭시 버즈4 프로·에어팟5·스타벅스 1만 원 · 103명",
+      "deadline": "2026-12-09T23:59:00+09:00",
+      "deadlineLabel": "12/9 마감",
+      "note": "응모 완료. 경품이 큰 편이라 기대해 볼 만해.",
+      "url": "https://www.drought.go.kr/menu/surv/satisfactionSurv.do",
+      "tags": [
+        "응모완료"
+      ]
+    },
+    {
+      "id": "sv-ggtour",
+      "cat": "gift",
+      "status": "done",
+      "title": "경기관광공사",
+      "meta": "경기관광 플랫폼 이용 만족도 조사",
+      "prize": "여기어때 5만 원 50명 · 컴포즈커피 500명",
+      "deadline": "2026-12-06T23:59:00+09:00",
+      "deadlineLabel": "12/6 마감 · 발표 12/9 12:00",
+      "note": "응모 완료. 발표가 12/9라 다음 주에 확인하자.",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSchyNmm3unFSa-UKpqI-FUVRIRX0MtBX9K7m7SU8JcWxctVFw/viewform",
+      "tags": [
+        "응모완료",
+        "발표대기"
+      ]
+    },
+    {
+      "id": "sv-css",
+      "cat": "gift",
+      "status": "done",
+      "title": "중앙사회서비스원",
+      "meta": "2026년 대표 홈페이지 이용자 만족도 조사",
+      "prize": "메가커피 아이스 아메리카노 · 100명",
+      "deadline": "2026-12-04T18:00:00+09:00",
+      "deadlineLabel": "12/4 18:00 마감",
+      "note": "응모 완료.",
+      "url": "https://form.naver.com/response/437vkgwWY3G",
+      "tags": [
+        "응모완료"
+      ]
+    },
+    {
+      "id": "sv-kdca",
+      "cat": "gift",
+      "status": "done",
+      "title": "질병관리청 국가건강정보포털",
+      "meta": "일상 속 건강 궁금증, 톡 터놓고 이야기해 주세요",
+      "prize": "모바일 커피 쿠폰 2만 원 · 50명",
+      "deadline": "2026-12-09T18:00:00+09:00",
+      "deadlineLabel": "12/9 18:00 마감 · 발표 12/16",
+      "note": "응모 완료. 물리치료학과 1학년 진로(허리·목 통증, 운동치료)에 맞춰 답했어.",
+      "url": "https://form.naver.com/response/A9ez79gXKd2",
+      "tags": [
+        "응모완료",
+        "발표대기"
+      ]
+    },
+    {
+      "id": "sv-gwcf",
+      "cat": "gift",
+      "status": "done",
+      "title": "강원문화재단",
+      "meta": "2026 고객만족도 조사(외부)",
+      "prize": "커피 쿠폰 · 100명",
+      "deadline": "2026-12-08T23:59:00+09:00",
+      "deadlineLabel": "12/8 마감",
+      "note": "응모 완료. 성별 문항은 폼이 허용한 '밝히고 싶지 않음'으로 냈어.",
+      "url": "https://forms.gle/YoSjWPHdbXJTMw3k6",
+      "tags": [
+        "응모완료"
+      ]
+    },
+    {
+      "id": "sv-nckm",
+      "cat": "gift",
+      "status": "done",
+      "title": "한국한의약진흥원 NCKM",
+      "meta": "2026년 국가한의임상정보포털 만족도 조사",
+      "prize": "디지털온누리상품권 5,000원 · 100명",
+      "deadline": "2026-12-02T23:59:00+09:00",
+      "deadlineLabel": "12/2 마감",
+      "note": "응모 완료. 오늘 마감이라 성별 확인 후 바로 넣었어.",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSd_fgtsrYBugFx_6LCUPbJC8DE3i-WX2bbDijKh8LiPGMl2Yg/viewform",
+      "tags": [
+        "응모완료"
+      ]
+    },
+    {
+      "id": "sv-gangneung",
+      "cat": "gift",
+      "status": "done",
+      "title": "강릉시",
+      "meta": "대표홈페이지 만족도 조사",
+      "prize": "모바일 커피 1만 원 · 30명",
+      "deadline": "2026-12-04T23:59:00+09:00",
+      "deadlineLabel": "12/4 마감",
+      "note": "응모 완료.",
+      "url": "https://www.gn.go.kr/www/addQestnarRspnsWebView.do?key=3067&qestnarGroupNo=162&qestnarNo=1025",
+      "tags": [
+        "응모완료"
+      ]
+    },
+    {
+      "id": "sv-gwangjin",
+      "cat": "gift",
+      "status": "done",
+      "title": "광진구시설관리공단",
+      "meta": "2026년 뉴미디어 만족도 조사",
+      "prize": "스타벅스 커피 5,000원 · 50명",
+      "deadline": "2026-12-05T23:59:00+09:00",
+      "deadlineLabel": "12/5 마감",
+      "note": "응모 완료.",
+      "url": "https://form.naver.com/response/LdacHg2nAVq",
+      "tags": [
+        "응모완료"
+      ]
+    },
+    {
+      "id": "sv-bucheon",
+      "cat": "gift",
+      "status": "done",
+      "title": "부천시",
+      "meta": "2026년 시정홍보 인지도 설문 조사",
+      "prize": "메가MGC커피 세트 · 30명",
+      "deadline": "2026-12-06T23:59:00+09:00",
+      "deadlineLabel": "12/6 마감",
+      "note": "응모 완료.",
+      "url": "https://form.naver.com/response/5FBR9fHJY0E",
+      "tags": [
+        "응모완료"
+      ]
+    },
+    {
+      "id": "sv-gac",
+      "cat": "gift",
+      "status": "done",
+      "title": "경기아트센터",
+      "meta": "2026년도 SNS 채널 이용자 만족도 조사",
+      "prize": "메가커피 195명 · 굽네치킨 5명",
+      "deadline": "2026-12-09T23:59:00+09:00",
+      "deadlineLabel": "12/9 마감",
+      "note": "응모 완료. 당첨 인원이 많아 경쟁이 낮은 편이야.",
+      "url": "https://form.naver.com/response/K03kpNT3INE",
+      "tags": [
+        "응모완료"
+      ]
+    },
+    {
+      "id": "sv-opera",
+      "cat": "gift",
+      "status": "done",
+      "title": "대구오페라하우스",
+      "meta": "[참여 이벤트 포함] 2026 SNS 만족도 조사",
+      "prize": "배민 상품권 1만 원 10명 · 커피 30명",
+      "deadline": "2026-12-13T23:59:00+09:00",
+      "deadlineLabel": "12/13 마감 · 발표 12/14",
+      "note": "응모 완료. 발표가 12/14라 그 주에 알려줄게.",
+      "url": "https://form.naver.com/response/FJiuGBYjWI0",
+      "tags": [
+        "응모완료",
+        "발표대기"
+      ]
+    },
+    {
+      "id": "sv-mfds",
+      "cat": "gift",
+      "status": "waiting",
+      "title": "식품의약품안전처 튼튼먹거리",
+      "meta": "매장 설문 · 인스타그램/페이스북 ID 필요",
+      "prize": "편의점 모바일쿠폰 5,000원 · 600명",
+      "deadline": "2026-12-04T23:59:00+09:00",
+      "deadlineLabel": "12/4 마감",
+      "note": "당첨 인원이 600명으로 가장 많아. 인스타나 페이스북 아이디만 알려주면 12/4까지 바로 넣을게.",
+      "url": "https://form.naver.com/response/KcfvdpYpFID",
+      "tags": [
+        "대기",
+        "ID 필요"
+      ]
+    },
+    {
+      "id": "np-balance",
+      "cat": "coin",
+      "status": "progress",
+      "title": "네이버페이 잔액 1,733원",
+      "meta": "12월에 329원 늘었어",
+      "deadline": null,
+      "deadlineLabel": "현재",
+      "note": "12/1 +316원, 12/2 +13원. 가입·알림 동의가 필요한 건은 빼고 클릭·조회만으로 받는 즉시적립만 챙겼어.",
+      "url": "https://pay.naver.com/",
+      "tags": [
+        "포인트"
+      ]
+    },
+    {
+      "id": "np-daily",
+      "cat": "coin",
+      "status": "progress",
+      "title": "매일 오전 10시 자동 적립",
+      "meta": "평일·주말 상관없이 매일",
+      "deadline": null,
+      "deadlineLabel": "매일 10:00",
+      "note": "내일부터 매일 10시에 돌아. 새로 적립된 게 있을 때만 알려줄게.",
+      "url": null,
+      "tags": [
+        "루틴"
+      ]
+    },
+    {
+      "id": "np-today",
+      "cat": "coin",
+      "status": "done",
+      "title": "오늘 적립 +13원 (9건)",
+      "meta": "5원·1원 클릭, 쇼핑라이브 위주",
+      "deadline": null,
+      "deadlineLabel": "12/2",
+      "note": "15원 캠페인은 캠페인당 1회라 어제 받은 건 다시 안 돼. 연금 혜택 20원은 12/8쯤 다시 열려.",
+      "url": null,
+      "tags": [
+        "적립완료"
+      ]
+    },
+    {
+      "id": "np-decide",
+      "cat": "coin",
+      "status": "waiting",
+      "title": "1원짜리 잔여 항목, 계속 챙길까?",
+      "meta": "하루 10~20원 수준",
+      "deadline": null,
+      "deadlineLabel": "네 결정",
+      "note": "쇼핑라이브·스토어 클릭처럼 건당 1원인 건 끝까지 돌릴지 정해줘. 계속이면 매일 마저 돌릴게.",
+      "url": null,
+      "tags": [
+        "결정 필요"
+      ]
+    },
+    {
+      "id": "bt-cellnb",
+      "cat": "beauty",
+      "status": "waiting",
+      "title": "셀앤비 무료샘플 8종",
+      "meta": "0원 + 배송비 3,000원 · 상시",
+      "deadline": null,
+      "deadlineLabel": "상시",
+      "note": "유황비누·수딩크림 등 8종 구성. 1인 1회만 받을 수 있어. 주문할지 말해주면 배송지 확인하고 넣을게.",
+      "url": "https://www.cellnb.com/goods/goods_view.php?goodsNo=1109160087",
+      "tags": [
+        "무료샘플",
+        "배송비만"
+      ]
+    },
+    {
+      "id": "bt-ballvic",
+      "cat": "beauty",
+      "status": "waiting",
+      "title": "볼빅 두피 맞춤 체험키트",
+      "meta": "2,500원(배송비 포함) · 상시",
+      "deadline": null,
+      "deadlineLabel": "상시",
+      "note": "남성/여성 두피 샴푸 7매 중 택1, 헤어팩도 있어. 오후 2시 이전 결제하면 당일 발송.",
+      "url": "https://ballvic.co.kr/product/%EB%B3%BC%EB%B9%85-%EB%91%90%ED%94%BC-%EB%A7%9E%EC%B6%A4-%EC%B2%B4%ED%97%98%ED%82%A4%ED%8A%B8/543/",
+      "tags": [
+        "무료샘플",
+        "배송비만"
+      ]
+    },
+    {
+      "id": "bt-hayan",
+      "cat": "beauty",
+      "status": "waiting",
+      "title": "하얀에스테틱 샘플 3~10종",
+      "meta": "배송비 3,500원 · 상시",
+      "deadline": null,
+      "deadlineLabel": "상시",
+      "note": "상떼·제네틱·재생크림·선크림 세트 중 고를 수 있어. 메모로 원하는 걸 따로 요청하는 것도 돼.",
+      "url": "https://hayan-cosmetic.com/product/%ED%95%98%EC%96%80%EC%97%90%EC%8A%A4%ED%85%8C%ED%8B%B1-%ED%99%94%EC%9E%A5%ED%92%88-%EB%AC%B4%EB%A3%8C-%EC%83%98%ED%94%8C-%EC%8B%A0%EC%B2%AD-%EC%B2%B4%ED%97%98%EB%B6%84/3257/",
+      "tags": [
+        "무료샘플",
+        "배송비만"
+      ]
+    },
+    {
+      "id": "bt-musinsa",
+      "cat": "beauty",
+      "status": "waiting",
+      "title": "무신사 니프니프 수딩 캄 앰플 50ml",
+      "meta": "0원 · 12/8까지 · 50명",
+      "deadline": "2026-12-08T23:59:00+09:00",
+      "deadlineLabel": "12/8(화)",
+      "note": "12/2 시작에 813명 지원(약 16:1)로 오늘 뜬 것 중 가장 유리해. 무신사 회원 레벨2 이상 + 사진 후기 필수.",
+      "url": "https://www.musinsa.com/preuser/main?category=BEAUTY",
+      "tags": [
+        "체험단",
+        "경쟁률 낮음"
+      ]
+    },
+    {
+      "id": "bt-drseed",
+      "cat": "beauty",
+      "status": "waiting",
+      "title": "네이버 닥터시드 블랙빈 비건 샴푸 1L",
+      "meta": "0원 · 12/8 23:59까지 · 100명",
+      "deadline": "2026-12-08T23:59:00+09:00",
+      "deadlineLabel": "12/8(화) 23:59",
+      "note": "발표 12/11 16:00. 알림받기·찜·인스타 아이디 댓글이 필요하고, 네이버 본인확인이 먼저야. 경쟁률 약 2:1로 낮은 편.",
+      "url": "https://shopping.naver.com/window/beauty/store/100095742/news/5003164562",
+      "tags": [
+        "체험단",
+        "본인확인 필요"
+      ]
+    },
+    {
+      "id": "bt-isntree",
+      "cat": "beauty",
+      "status": "waiting",
+      "title": "공짜닷컴 이즈앤트리 어니언 겔크림",
+      "meta": "0원 · 12/4까지 · 3명",
+      "deadline": "2026-12-04T23:59:00+09:00",
+      "deadlineLabel": "12/4(금)",
+      "note": "인스타그램 팔로우·좋아요·댓글 방식이야. 인스타 계정이 있으면 지금 바로 응모할 수 있어.",
+      "url": "https://0jja.com/free/beauty",
+      "tags": [
+        "체험단",
+        "인스타 필요"
+      ]
+    },
+    {
+      "id": "bt-amore",
+      "cat": "beauty",
+      "status": "done",
+      "title": "아모레몰 샘플키트",
+      "meta": "오늘은 신청 불가",
+      "deadline": null,
+      "deadlineLabel": "소진",
+      "note": "샘플키트는 혜택이 모두 소진됐고, 지금 뜬 체험단은 임산부 여성청결제라 해당 없어. 라네즈 피토알렉신 500명이 12/7에 열려.",
+      "url": "https://www.amoremall.com/kr/ko/display/beautyTester?displayMenuId=beautyTester",
+      "tags": [
+        "소진",
+        "12/7 재오픈"
+      ]
+    },
+    {
+      "id": "pc-none",
+      "cat": "parcel",
+      "status": "done",
+      "title": "지금 오는 택배 0건",
+      "meta": "도착 예정인 배송이 없어",
+      "deadline": null,
+      "deadlineLabel": "현재",
+      "note": "주문하면 운송장 번호를 넣어 두고 도착까지 여기서 따라갈게.",
+      "url": null,
+      "tags": [
+        "배송"
+      ]
+    },
+    {
+      "id": "pc-connect",
+      "cat": "parcel",
+      "status": "waiting",
+      "title": "쿠팡·지그재그·11번가 연결",
+      "meta": "연결하면 주문·배송·리뷰를 자동으로",
+      "deadline": null,
+      "deadlineLabel": "연결 대기",
+      "note": "셋 중 먼저 연결할 곳 하나만 골라줘. 로그인만 하면 주문내역과 배송 상태를 내가 계속 볼 수 있어.",
+      "url": null,
+      "tags": [
+        "연결 필요"
+      ]
+    },
+    {
+      "id": "pc-review",
+      "cat": "parcel",
+      "status": "done",
+      "title": "네이버 작성 가능한 리뷰 0건",
+      "meta": "구매확정된 2023년 쿠션은 대상 아님",
+      "deadline": null,
+      "deadlineLabel": "확인 완료",
+      "note": "10월 결제건은 편의점 현장결제라 리뷰 대상이 아니야. 지금은 쓸 리뷰가 없어.",
+      "url": "https://shopping.naver.com/my/writable-reviews",
+      "tags": [
+        "리뷰"
+      ]
+    },
+    {
+      "id": "pc-card",
+      "cat": "parcel",
+      "status": "waiting",
+      "title": "카드사·은행 무TM 이벤트",
+      "meta": "일시정지 중",
+      "deadline": null,
+      "deadlineLabel": "카드사 확인 대기",
+      "note": "쓰는 카드사·은행을 알려주면 매일 14:00에 웹에서 버튼 한 번으로 끝나는 이벤트만 골라 응모해.",
+      "url": null,
+      "tags": [
+        "결정 필요"
+      ]
+    },
+    {
+      "id": "in-kpass",
+      "cat": "window",
+      "status": "progress",
+      "title": "K-패스 청년 30% 환급",
+      "meta": "대중교통 30% · 상시",
+      "deadline": null,
+      "deadlineLabel": "상시",
+      "note": "만 19세면 청년 대상이야. 카드 발급 후 K-패스에 등록하면 버스·지하철 요금의 30%를 돌려받아.",
+      "url": null,
+      "tags": [
+        "교통",
+        "청년"
+      ]
+    },
+    {
+      "id": "in-clip",
+      "cat": "window",
+      "status": "waiting",
+      "title": "네이버 클립 수익화",
+      "meta": "어디까지 알아봤는지 알려줘",
+      "deadline": null,
+      "deadlineLabel": "네 결정",
+      "note": "클립 쇼핑과 크리에이터 어느 쪽을 원하는지에 따라 조건이 달라. 원하는 방식 말해주면 자격부터 정리할게.",
+      "url": null,
+      "tags": [
+        "부업"
+      ]
+    },
+    {
+      "id": "in-sidejob",
+      "cat": "window",
+      "status": "progress",
+      "title": "짬짬이 학생 부업",
+      "meta": "초기 자본 없이 시간 날 때",
+      "deadline": null,
+      "deadlineLabel": "상시",
+      "note": "수업 사이에 할 수 있는 후보를 정리해 뒀어. 어떤 종류(설문·리뷰·배달·과외)가 좋은지 말해주면 그쪽으로 좁힐게.",
+      "url": null,
+      "tags": [
+        "부업"
+      ]
+    },
+    {
+      "id": "in-vacation",
+      "cat": "window",
+      "status": "waiting",
+      "title": "겨울방학 계획",
+      "meta": "12/22부터 방학",
+      "deadline": null,
+      "deadlineLabel": "12/22 시작",
+      "note": "근로장학(취업지원센터·도서관)과 단기 알바 중 뭘 할지 정하면, 지원서와 일정까지 같이 준비할게.",
+      "url": null,
+      "tags": [
+        "방학"
+      ]
+    }
+  ]
+}

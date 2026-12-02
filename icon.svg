@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="은쵸 보드">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#CCB6F4"/><stop offset="1" stop-color="#8C6EC8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.3" cy="0.2" r="0.75">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.35"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#glow)"/>
+  <g transform="translate(256 262) scale(1.10) translate(-256 -262)">
+  <ellipse cx="256" cy="392" rx="104" ry="18" fill="#5A3C82" opacity="0.20"/>
+  <polygon points="151,328 256,268 256,148 151,208" fill="#E9D8FC" stroke="#FFFFFF" stroke-width="2"/>
+  <polygon points="256,268 361,328 361,208 256,148" fill="#FFFFFF"/>
+  <polygon points="151,208 256,148 256,140 151,200" fill="#FFFCF5"/>
+  <polygon points="256,148 361,208 361,200 256,140" fill="#FFFCF5"/>
+  <polygon points="151,328 256,268 361,328 256,388" fill="#FFE0B8" stroke="#ECCDA8" stroke-width="2"/>
+  <polygon points="178,278 219,257 219,211 178,232" fill="#FFFCF5"/>
+  <polygon points="183,273 214,258 214,216 183,231" fill="#FFB3CB"/>
+  <polygon points="197,266 197,224 200,223 200,265" fill="#FFFCF5"/>
+  <circle cx="298" cy="244" r="9" fill="#FF7FA6"/><circle cx="314" cy="244" r="9" fill="#FF7FA6"/>
+  <polygon points="290,245 322,245 306,266" fill="#FF7FA6"/>
+  <circle cx="170" cy="132" r="6" fill="#FFFFFF" opacity="0.85"/>
+  <circle cx="356" cy="142" r="4" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="380" cy="178" r="3" fill="#FFFFFF" opacity="0.6"/>
+  </g>
+</svg>

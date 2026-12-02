@@ -1,0 +1,2248 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>은쵸 보드</title>
+<meta name="description" content="은총 님의 장학금·근로, 기프티콘 설문, 네이버페이, 뷰티 샘플, 택배, 관심사를 한눈에 보는 대시보드">
+<meta name="theme-color" content="#F7F2FD" id="themeColor">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="은쵸 보드">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+<style>
+:root{
+  --bg:#F8F3FF; --bg2:#EFE5FC; --ink:#2E2440; --muted:#796B92;
+  --line:#E9DEFA; --card:rgba(255,255,255,.86); --solid:#FFFFFF; --solid2:#FBF7FF;
+  --accent:#8E74C9; --accent-l:#C9A6E8; --accent-soft:#EFE6FD;
+  --good:#3E9C76; --warn:#C27A2C; --bad:#C64F6B;
+  --shadow:0 14px 34px rgba(76,50,122,.10);
+  --shadow-s:0 4px 14px rgba(76,50,122,.06);
+  --r:22px;
+}
+[data-theme="dark"]{
+  --bg:#141020; --bg2:#1D1730; --ink:#F3EDFF; --muted:#AFA1C7;
+  --line:#332A4B; --card:rgba(35,28,54,.82); --solid:#241D39; --solid2:#2A2242;
+  --accent:#C0A6EC; --accent-l:#8E74C9; --accent-soft:#332A4E;
+  --good:#6FCFA3; --warn:#E9B269; --bad:#F08AA2;
+  --shadow:0 14px 34px rgba(0,0,0,.42);
+  --shadow-s:0 4px 14px rgba(0,0,0,.30);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100vh; font-size:15px; line-height:1.5; color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  background:
+    radial-gradient(900px 480px at 50% -8%, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 62%),
+    radial-gradient(760px 420px at 6% 8%, rgba(232,214,255,.85) 0%, rgba(232,214,255,0) 60%),
+    linear-gradient(180deg,#FBF7FF 0%, #F5EDFE 42%, #EFE4FC 100%);
+  background-attachment:fixed;
+  padding-bottom:calc(env(safe-area-inset-bottom) + 30px);
+}
+[data-theme="dark"] body{
+  background:
+    radial-gradient(900px 480px at 50% -8%, rgba(90,66,140,.42) 0%, rgba(90,66,140,0) 62%),
+    radial-gradient(760px 420px at 6% 8%, rgba(94,70,150,.30) 0%, rgba(94,70,150,0) 60%),
+    linear-gradient(180deg,#161122 0%, #1A1428 45%, #201933 100%);
+}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:40; display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:calc(env(safe-area-inset-top) + 10px) calc(env(safe-area-inset-right) + 16px) 10px calc(env(safe-area-inset-left) + 16px);
+  background:rgba(250,246,255,.80); backdrop-filter:blur(16px) saturate(1.35); -webkit-backdrop-filter:blur(16px) saturate(1.35);
+  border-bottom:1px solid rgba(233,222,250,.7);
+}
+[data-theme="dark"] .topbar{background:rgba(20,16,32,.78);border-bottom-color:rgba(60,50,86,.7)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand .mark{
+  width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px;
+  background:linear-gradient(150deg,#D9C6F7,#B79CE4);box-shadow:0 6px 14px rgba(142,116,201,.28);
+}
+.brand b{display:block;font-size:15.5px;letter-spacing:-.2px;line-height:1.2}
+.brand span{display:block;font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+.actions{display:flex;gap:6px;flex:none}
+.iconbtn{
+  width:36px;height:36px;border-radius:12px;border:1px solid var(--line);background:var(--solid);
+  display:grid;place-items:center;font-size:15px;box-shadow:var(--shadow-s);transition:transform .15s ease, box-shadow .15s ease;
+}
+.iconbtn:active{transform:scale(.94)}
+.iconbtn.spin{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+main{max-width:760px;margin:0 auto;padding:14px calc(env(safe-area-inset-right) + 14px) 10px calc(env(safe-area-inset-left) + 14px)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;border-radius:26px;padding:14px 12px 12px;background:var(--card);
+  border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 62% at 50% 0%, rgba(201,166,232,.34), rgba(201,166,232,0) 62%);
+}
+[data-theme="dark"] .hero::before{background:radial-gradient(120% 62% at 50% 0%, rgba(142,116,201,.30), rgba(142,116,201,0) 62%)}
+.hero-head{position:relative;padding:2px 4px 0}
+.hero-head .date{font-size:11.5px;color:var(--muted);letter-spacing:.1px}
+.hero-head h1{margin:4px 0 0;font-size:21px;line-height:1.3;letter-spacing:-.6px}
+.hero-head h1 em{font-style:normal;color:var(--accent)}
+.wxrow{display:flex;align-items:center;gap:8px;margin-top:9px;min-width:0}
+.wxrow .chip{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:14px;
+  background:linear-gradient(135deg,rgba(255,238,214,.95),rgba(255,226,238,.9));
+  border:1px solid rgba(255,255,255,.7);font-size:12px;font-weight:700;color:#7A5A46;
+  box-shadow:0 6px 16px rgba(214,166,120,.18);white-space:nowrap;
+}
+[data-theme="dark"] .wxrow .chip{background:linear-gradient(135deg,rgba(78,58,44,.9),rgba(72,46,66,.9));color:#F6DFC8;border-color:rgba(255,255,255,.12)}
+.wxrow .chip i{font-style:normal;font-weight:650;opacity:.72;font-size:11px}
+.wxrow .wxnote{font-size:11px;color:var(--muted);line-height:1.3;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero-head .attr{display:block;margin-top:5px;font-size:9px;color:var(--muted);opacity:.8;line-height:1.3}
+.hero-head .attr a{color:inherit}
+.wx .attr a{color:inherit}
+.roomwrap{position:relative;margin:-4px -2px 0;display:flex;justify-content:center}
+.room{display:block;width:100%;max-width:540px;height:auto;overflow:visible}
+.room *{pointer-events:none}
+.room .obj{cursor:pointer}
+.room .obj .hit{pointer-events:all}
+.room .obj .tag{opacity:0;transition:opacity .18s ease;pointer-events:none}
+.room .obj:hover .tag,.room .obj:focus-visible .tag{opacity:1}
+.room .obj:hover{filter:drop-shadow(0 8px 16px rgba(126,96,190,.42))}
+.room .obj:focus{outline:none}
+.room .obj.picked{animation:pick .9s ease}
+@keyframes pick{
+  0%{filter:drop-shadow(0 0 0 rgba(142,116,201,0))}
+  35%{filter:drop-shadow(0 0 18px rgba(142,116,201,.95))}
+  100%{filter:drop-shadow(0 0 0 rgba(142,116,201,0))}
+}
+.roomhint{
+  position:absolute;left:50%;bottom:2px;transform:translateX(-50%);
+  font-size:10.5px;color:var(--muted);background:rgba(255,255,255,.72);border:1px solid var(--line);
+  padding:4px 10px;border-radius:999px;white-space:nowrap;pointer-events:none;
+  backdrop-filter:blur(6px);
+}
+[data-theme="dark"] .roomhint{background:rgba(35,28,54,.72)}
+
+/* legend */
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
+.legend button{
+  display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 4px 7px;border-radius:15px;
+  border:1px solid var(--line);background:var(--solid);box-shadow:var(--shadow-s);
+  transition:transform .14s ease, border-color .14s ease, background .14s ease;
+}
+.legend button:active{transform:scale(.96)}
+.legend .ic{font-size:16px;line-height:1.1}
+.legend .nm{font-size:11.5px;font-weight:800;letter-spacing:-.2px}
+.legend .ct{font-size:10px;color:var(--muted);white-space:nowrap}
+.legend button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+
+/* ---------- metrics ---------- */
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.metric{
+  position:relative;padding:12px 13px 11px;border-radius:18px;background:var(--card);
+  border:1px solid var(--line);box-shadow:var(--shadow-s);overflow:hidden;
+}
+.metric .lb{font-size:11px;color:var(--muted);font-weight:700}
+.metric .vl{font-size:21px;font-weight:850;letter-spacing:-.6px;margin-top:2px;display:flex;align-items:baseline;gap:3px}
+.metric .vl small{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0}
+.metric .sb{font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.metric::after{content:"";position:absolute;right:-18px;top:-18px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,rgba(183,156,228,.20),transparent 70%)}
+
+/* ---------- controls ---------- */
+.controls{margin-top:18px;scroll-margin-top:calc(env(safe-area-inset-top) + 64px)}
+.searchbox{position:relative}
+.searchbox input{
+  width:100%;padding:12px 42px 12px 40px;border-radius:15px;border:1px solid var(--line);
+  background:var(--solid);font-size:14px;font-weight:600;color:var(--ink);box-shadow:var(--shadow-s);
+}
+.searchbox input::placeholder{color:var(--muted);font-weight:500}
+.searchbox .si{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.6}
+.searchbox .clear{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;border-radius:9px;
+  background:transparent;color:var(--muted);font-size:14px;display:none;place-items:center;
+}
+.searchbox.has .clear{display:grid}
+.status{display:flex;gap:6px;margin-top:9px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.status::-webkit-scrollbar{display:none}
+.status button{
+  flex:none;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--solid);
+  font-size:12px;font-weight:700;color:var(--muted);
+}
+.status button b{font-weight:850;margin-left:4px;color:var(--ink);opacity:.75}
+.status button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.status button[aria-pressed="true"] b{color:#fff;opacity:.8}
+[data-theme="dark"] .status button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#1A1428}
+[data-theme="dark"] .status button[aria-pressed="true"] b{color:#1A1428}
+.tabs{display:flex;gap:7px;margin-top:9px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{
+  flex:none;display:flex;align-items:center;gap:6px;padding:9px 13px;border-radius:14px;
+  border:1px solid var(--line);background:var(--solid);font-size:12.5px;font-weight:800;letter-spacing:-.2px;
+  box-shadow:var(--shadow-s);transition:transform .14s ease;
+}
+.tabs button:active{transform:scale(.97)}
+.tabs button .cnt{font-size:10px;font-weight:800;padding:1px 5px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tabs button[aria-selected="true"] .cnt{background:rgba(255,255,255,.28);color:#fff}
+.listhead{display:flex;align-items:baseline;justify-content:space-between;margin:16px 2px 8px}
+.listhead h2{font-size:14px;margin:0;letter-spacing:-.2px}
+.listhead span{font-size:11.5px;color:var(--muted)}
+
+/* ---------- cards ---------- */
+.list{display:grid;gap:10px}
+.item{
+  position:relative;padding:13px 14px 12px 17px;border-radius:18px;background:var(--solid);
+  border:1px solid var(--line);box-shadow:var(--shadow-s);overflow:hidden;
+  animation:rise .32s ease both;
+}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--cat)}
+.item-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.cchip{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;color:var(--muted)}
+.cchip .dot{width:6px;height:6px;border-radius:50%;background:var(--cat);display:inline-block}
+.pills{display:flex;gap:5px;flex:none}
+.pill{font-size:10px;font-weight:850;padding:2.5px 7px;border-radius:999px;letter-spacing:.1px}
+.pill.dday{background:#FDEDF1;color:#B93E5C}
+.pill.dday.warm{background:#FEF1E2;color:#A8631F}
+.pill.dday.cool{background:#EEE8FB;color:#6A54A0}
+.pill.st{background:var(--accent-soft);color:var(--accent)}
+.pill.st.done{background:#E9F5EE;color:#2F815D}
+[data-theme="dark"] .pill.dday{background:#49202C;color:#F7A3B6}
+[data-theme="dark"] .pill.dday.warm{background:#48331C;color:#F0C083}
+[data-theme="dark"] .pill.dday.cool{background:#332A4E;color:#C7B2EC}
+[data-theme="dark"] .pill.st.done{background:#1E3A2E;color:#8FDDB7}
+.item h3{margin:0;font-size:15px;line-height:1.35;letter-spacing:-.3px}
+.item h3 a{text-decoration:none}
+.item h3 a:active{opacity:.7}
+.meta{margin:4px 0 0;font-size:12px;color:var(--muted);line-height:1.45}
+.prize{
+  margin:7px 0 0;font-size:12px;font-weight:750;color:#8A5A16;background:#FFF6E4;
+  border:1px solid #F6E6C8;border-radius:10px;padding:5px 9px;display:inline-block;line-height:1.35;
+}
+[data-theme="dark"] .prize{background:#3B2E1A;border-color:#54401F;color:#F0C98A}
+.note{margin:7px 0 0;font-size:12.2px;color:var(--muted);line-height:1.55;word-break:keep-all}
+.item-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px}
+.when{font-size:11px;color:var(--muted);font-weight:650;display:flex;align-items:center;gap:4px;min-width:0}
+.when b{font-weight:850;color:var(--ink);opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.link{
+  flex:none;display:inline-flex;align-items:center;gap:3px;text-decoration:none;font-size:11.5px;font-weight:850;
+  color:var(--accent);background:var(--accent-soft);padding:6px 10px;border-radius:10px;
+}
+.link:active{transform:scale(.96)}
+.item.done{opacity:.78}
+.item.done h3{font-weight:650}
+
+.empty{
+  text-align:center;padding:38px 16px;border-radius:18px;border:1px dashed var(--line);
+  color:var(--muted);font-size:13px;background:var(--solid2);
+}
+.empty b{color:var(--ink)}
+.empty button{margin-top:10px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--solid);font-size:12px;font-weight:750}
+
+/* ---------- footer ---------- */
+.foot{margin-top:22px;padding:0 4px;color:var(--muted);font-size:11px;line-height:1.6}
+.foot .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.foot a{color:inherit}
+.foot .dot{opacity:.5;margin:0 5px}
+
+/* ---------- install banner ---------- */
+.banner{
+  display:flex;align-items:center;gap:10px;margin-top:12px;padding:11px 12px;border-radius:16px;
+  background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(244,236,255,.95));
+  border:1px solid var(--line);box-shadow:var(--shadow-s);font-size:12px;
+}
+[data-theme="dark"] .banner{background:linear-gradient(135deg,rgba(40,32,62,.95),rgba(33,26,52,.95))}
+.banner .txt{flex:1;min-width:0;line-height:1.45}
+.banner .txt b{font-size:12.5px}
+.banner button.go{flex:none;border:0;background:var(--accent);color:#fff;font-size:11.5px;font-weight:800;padding:8px 11px;border-radius:11px}
+.banner button.x{flex:none;border:0;background:transparent;color:var(--muted);font-size:14px;padding:4px}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:end center;padding:0}
+.modal[hidden]{display:none}
+.modal .scrim{position:absolute;inset:0;background:rgba(30,20,50,.42);backdrop-filter:blur(3px);animation:fade .2s ease}
+.sheet{
+  position:relative;width:100%;max-width:520px;background:var(--solid);border-radius:26px 26px 0 0;
+  padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(40,20,80,.24);
+  animation:slide .28s cubic-bezier(.2,.9,.3,1);max-height:88vh;overflow:auto;
+}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes slide{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
+.sheet h2{margin:2px 0 4px;font-size:18px;letter-spacing:-.3px}
+.sheet .sub{margin:0 0 14px;font-size:12.5px;color:var(--muted)}
+.sheet .x{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--solid2);font-size:14px}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5}
+.steps .n{flex:none;width:22px;height:22px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-size:11.5px;font-weight:850;display:grid;place-items:center;margin-top:1px}
+.steps b{font-weight:800}
+.steps .share{display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:6px;background:var(--solid2);border:1px solid var(--line);font-size:11.5px}
+.tip{margin:14px 0 0;padding:11px 12px;border-radius:14px;background:var(--solid2);border:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.55}
+.sheet .primary{width:100%;margin-top:14px;padding:13px;border-radius:14px;border:0;background:var(--accent);color:#fff;font-size:14px;font-weight:800}
+.sheet .ghost{width:100%;margin-top:8px;padding:11px;border-radius:14px;border:1px solid var(--line);background:var(--solid);font-size:12.5px;font-weight:700;color:var(--muted)}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translate(-50%,16px);
+  z-index:90;background:rgba(46,36,64,.94);color:#fff;font-size:12.5px;font-weight:700;
+  padding:10px 16px;border-radius:999px;box-shadow:0 10px 30px rgba(30,20,50,.35);
+  opacity:0;pointer-events:none;transition:opacity .22s ease, transform .22s ease;max-width:86vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+[data-theme="dark"] .toast{background:rgba(240,234,255,.94);color:#241D39}
+
+@media (min-width:560px){
+  .metrics{grid-template-columns:repeat(4,1fr)}
+  .legend{grid-template-columns:repeat(6,1fr)}
+  .hello h1{font-size:22px}
+  .modal{place-items:center;padding:20px}
+  .sheet{border-radius:24px;padding-bottom:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">🏠</div>
+    <div>
+      <b>은쵸 보드</b>
+      <span id="updated">불러오는 중…</span>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="iconbtn" id="refreshBtn" aria-label="최신 데이터로 새로고침" title="새로고침">↻</button>
+    <button class="iconbtn" id="themeBtn" aria-label="다크 모드 전환" title="다크 모드">🌙</button>
+    <button class="iconbtn" id="installBtn" aria-label="홈 화면에 추가하는 방법" title="홈 화면에 추가">📱</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-head">
+      <div class="date" id="todayLabel">12월 2일 (수)</div>
+      <h1>은총 님이 <em>챙길 것</em>만<br>모아뒀어요</h1>
+      <div class="wxrow">
+        <span class="chip" id="wxChip">☁️ 19° <i>8~19°</i></span>
+        <span class="wxnote" id="wxNote">밤부터 비</span>
+      </div>
+      <span class="attr" id="wxAttr"></span>
+    </div>
+
+    <div class="roomwrap">
+      <svg class="room" id="room" viewBox="-325 -215 675 600" role="group" aria-label="아이소메트릭 기숙사 방. 가구를 누르면 그 영역으로 이동해요.">
+        <defs>
+  <linearGradient id="gWallR" x1="0" y1="0" x2="0.28" y2="1">
+      <stop offset="0" stop-color="#FAF4FF"/><stop offset="1" stop-color="#E4D3F8"/></linearGradient>
+    <linearGradient id="gWallL" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#F0E5FC"/><stop offset="1" stop-color="#D3C0EE"/></linearGradient>
+    <linearGradient id="gFloor" x1="0.1" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#F7E3C8"/><stop offset="1" stop-color="#D2A87B"/></linearGradient>
+    <linearGradient id="gRug" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#D8C7F8"/><stop offset="1" stop-color="#B096E0"/></linearGradient>
+    <linearGradient id="gSky" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#FDE9F2"/><stop offset="0.5" stop-color="#E2CBFA"/><stop offset="1" stop-color="#B49CE8"/></linearGradient>
+    <linearGradient id="gScreen" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#E6DCFB"/><stop offset="1" stop-color="#9A83D6"/></linearGradient>
+    <linearGradient id="gMirror" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#FEF9FF"/><stop offset="0.55" stop-color="#EFE4FA"/><stop offset="1" stop-color="#D6C4F0"/></linearGradient>
+    <linearGradient id="gPoster" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#FCE8D8"/><stop offset="1" stop-color="#F2CFE1"/></linearGradient>
+    <linearGradient id="gCab" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#F0D6B5"/><stop offset="1" stop-color="#C89A6B"/></linearGradient>
+    <radialGradient id="gWinGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFF7E7" stop-opacity="0.6"/><stop offset="1" stop-color="#FFF0D4" stop-opacity="0"/></radialGradient>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="soft2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.2"/></filter>
+  </defs>
+  <polygon points="0.0,0.0 -294.4,170.0 -294.4,-2.0 0.0,-172.0" fill="url(#gWallL)" opacity="1.00"/>
+  <polygon points="0.0,0.0 311.8,180.0 311.8,8.0 0.0,-172.0" fill="url(#gWallR)" opacity="1.00"/>
+  <polygon points="0.0,0.0 -52.0,30.0 -52.0,-142.0 0.0,-172.0" fill="#B79CE4" opacity="0.12"/>
+  <polygon points="0.0,0.0 52.0,30.0 52.0,-142.0 0.0,-172.0" fill="#B79CE4" opacity="0.08"/>
+  <polyline points="-69.3,40.0 -69.3,-132.0" fill="none" stroke="#C9B4E7" stroke-width="0.8" opacity="0.16" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="-138.6,80.0 -138.6,-92.0" fill="none" stroke="#C9B4E7" stroke-width="0.8" opacity="0.16" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="-207.8,120.0 -207.8,-52.0" fill="none" stroke="#C9B4E7" stroke-width="0.8" opacity="0.16" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="76.2,44.0 76.2,-128.0" fill="none" stroke="#E2D5F4" stroke-width="1.0" opacity="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="152.4,88.0 152.4,-84.0" fill="none" stroke="#E2D5F4" stroke-width="1.0" opacity="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="228.6,132.0 228.6,-40.0" fill="none" stroke="#E2D5F4" stroke-width="1.0" opacity="0.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="0.0,-172.0 -294.4,-2.0 -294.4,3.0 0.0,-167.0" fill="#FFF7EC" opacity="0.95"/>
+  <polygon points="0.0,-172.0 311.8,8.0 311.8,13.0 0.0,-167.0" fill="#FFF7EC" opacity="0.95"/>
+  <polygon points="0.0,-172.0 311.8,8.0 311.8,3.0 0.0,-177.0" fill="#F5E9DA" stroke="#D9C6AE" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="317.8,4.5 311.8,8.0 311.8,3.0 317.8,-0.5" fill="#E9D9C6" stroke="#D9C6AE" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="6.1,-180.5 317.8,-0.5 311.8,3.0 0.0,-177.0" fill="#FBF2E6" stroke="#D9C6AE" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="-300.5,-5.5 -294.4,-2.0 -294.4,-7.0 -300.5,-10.5" fill="#E9D9C6" stroke="#D9C6AE" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="0.0,-172.0 -294.4,-2.0 -294.4,-7.0 0.0,-177.0" fill="#F5E9DA" stroke="#D9C6AE" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="-6.1,-180.5 0.0,-177.0 -294.4,-7.0 -300.5,-10.5" fill="#FBF2E6" stroke="#D9C6AE" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="0.0,0.0 311.8,180.0 17.3,350.0 -294.4,170.0" fill="url(#gFloor)" opacity="1.00"/>
+  <polygon points="0.0,-0.2 311.8,179.8 287.5,193.8 -24.2,13.8" fill="#FFFFFF" opacity="0.07"/>
+  <polyline points="-24.2,13.4 287.5,193.4" fill="none" stroke="#C0905F" stroke-width="0.8" opacity="0.32" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="-48.5,27.8 263.3,207.8 239.0,221.8 -72.7,41.8" fill="#FFFFFF" opacity="0.07"/>
+  <polyline points="-48.5,27.4 263.3,207.4" fill="none" stroke="#C0905F" stroke-width="0.8" opacity="0.32" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="-72.7,41.4 239.0,221.4" fill="none" stroke="#C0905F" stroke-width="0.8" opacity="0.32" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="-97.0,55.8 214.8,235.8 190.5,249.8 -121.2,69.8" fill="#FFFFFF" opacity="0.07"/>
+  <polyline points="-97.0,55.4 214.8,235.4" fill="none" stroke="#C0905F" stroke-width="0.8" opacity="0.32" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="-121.2,69.4 190.5,249.4" fill="none" stroke="#C0905F" stroke-width="0.8" opacity="0.32" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="-145.5,83.8 166.3,263.8 142.0,277.8 -169.7,97.8" fill="#FFFFFF" opacity="0.07"/>
+  <polyline points="-145.5,83.4 166.3,263.4" fill="none" stroke="#C0905F" stroke-width="0.8" opacity="0.32" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="-169.7,97.4 142.0,277.4" fill="none" stroke="#C0905F" stroke-width="0.8" opacity="0.32" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="-194.0,111.8 117.8,291.8 93.5,305.8 -218.2,125.8" fill="#FFFFFF" opacity="0.07"/>
+  <polyline points="-194.0,111.4 117.8,291.4" fill="none" stroke="#C0905F" stroke-width="0.8" opacity="0.32" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="-218.2,125.4 93.5,305.4" fill="none" stroke="#C0905F" stroke-width="0.8" opacity="0.32" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="-242.5,139.8 69.3,319.8 45.0,333.8 -266.7,153.8" fill="#FFFFFF" opacity="0.07"/>
+  <polyline points="-242.5,139.4 69.3,319.4" fill="none" stroke="#C0905F" stroke-width="0.8" opacity="0.32" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="-266.7,153.4 45.0,333.4" fill="none" stroke="#C0905F" stroke-width="0.8" opacity="0.32" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="-291.0,167.8 20.8,347.8 17.3,349.8 -294.4,169.8" fill="#FFFFFF" opacity="0.07"/>
+  <polyline points="-291.0,167.4 20.8,347.4" fill="none" stroke="#C0905F" stroke-width="0.8" opacity="0.32" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="-5.2,3.0 306.6,183.0 306.6,173.0 -5.2,-7.0" fill="#FFF7EC" opacity="1.00"/>
+  <polygon points="311.8,180.0 306.6,183.0 306.6,173.0 311.8,170.0" fill="#F3E4D2" opacity="1.00"/>
+  <polygon points="0.0,-10.0 311.8,170.0 306.6,173.0 -5.2,-7.0" fill="#FFF7EC" opacity="1.00"/>
+  <polygon points="-294.4,170.0 -289.3,173.0 -289.3,163.0 -294.4,160.0" fill="#F3E4D2" opacity="1.00"/>
+  <polygon points="5.2,3.0 -289.3,173.0 -289.3,163.0 5.2,-7.0" fill="#FFF7EC" opacity="1.00"/>
+  <polygon points="0.0,-10.0 5.2,-7.0 -289.3,163.0 -294.4,160.0" fill="#F3E4D2" opacity="1.00"/>
+  <g class="obj" data-cat="window" role="button" tabindex="0" aria-label="창문 · 관심사와 오늘 브리핑">
+  <title>창문 · 관심사와 오늘 브리핑</title>
+  <polygon points="-149.0,-90.0 -13.9,-168.0 1.7,-159.0 1.7,-33.0 -133.4,45.0 -149.0,36.0" fill="#FFFFFF" opacity="0.001" class="hit"/>
+  <polygon points="-14.7,-42.5 -134.2,26.5 -134.2,-81.5 -14.7,-150.5" fill="#E3CFEE" opacity="1.00"/>
+  <polygon points="-17.3,-44.0 -131.6,22.0 -131.6,-80.0 -17.3,-146.0" fill="#FFF7EC" opacity="1.00"/>
+  <polygon points="-22.5,-47.0 -126.4,13.0 -126.4,-77.0 -22.5,-137.0" fill="url(#gSky)" opacity="1.00"/>
+  <circle cx="-48.5" cy="-104.0" r="12.5" fill="#FFF4D6" opacity="1.00"/>
+  <circle cx="-42.0" cy="-107.5" r="11.0" fill="url(#gSky)" opacity="1.00"/>
+  <circle cx="-90.1" cy="-87.0" r="1.7" fill="#FFFFFF" opacity="0.95"/>
+  <circle cx="-105.7" cy="-62.0" r="1.2" fill="#FFFFFF" opacity="0.95"/>
+  <circle cx="-32.9" cy="-96.0" r="1.4" fill="#FFFFFF" opacity="0.95"/>
+  <circle cx="-79.7" cy="-59.0" r="1.0" fill="#FFFFFF" opacity="0.95"/>
+  <circle cx="-113.4" cy="-77.5" r="1.5" fill="#FFFFFF" opacity="0.95"/>
+  <circle cx="-58.9" cy="-61.0" r="0.9" fill="#FFFFFF" opacity="0.95"/>
+  <circle cx="-124.7" cy="-51.0" r="1.1" fill="#FFFFFF" opacity="0.95"/>
+  <circle cx="-97.0" cy="-54.0" r="0.9" fill="#FFFFFF" opacity="0.95"/>
+  <ellipse cx="-36.4" cy="-67.0" rx="16.0" ry="4.6" fill="#FFFFFF" opacity="0.90"/>
+  <ellipse cx="-45.4" cy="-66.2" rx="9.0" ry="4.0" fill="#FFFFFF" opacity="0.90"/>
+  <ellipse cx="-27.4" cy="-65.6" rx="10.0" ry="3.6" fill="#FFFFFF" opacity="0.90"/>
+  <ellipse cx="-97.0" cy="-46.0" rx="11.5" ry="3.3" fill="#FFFFFF" opacity="0.75"/>
+  <ellipse cx="-103.5" cy="-45.4" rx="6.5" ry="2.9" fill="#FFFFFF" opacity="0.75"/>
+  <ellipse cx="-90.5" cy="-45.0" rx="7.2" ry="2.6" fill="#FFFFFF" opacity="0.75"/>
+  <polygon points="-72.7,-18.0 -76.2,-16.0 -76.2,-106.0 -72.7,-108.0" fill="#FFF7EC" opacity="1.00"/>
+  <polygon points="-22.5,-90.0 -126.4,-30.0 -126.4,-34.0 -22.5,-94.0" fill="#FFF7EC" opacity="1.00"/>
+  <polygon points="-136.0,28.5 -126.4,34.0 -126.4,26.0 -136.0,20.5" fill="#FFF7EC" opacity="1.00"/>
+  <polygon points="-3.5,-37.0 -126.4,34.0 -126.4,26.0 -3.5,-45.0" fill="#F3E4D2" opacity="1.00"/>
+  <polygon points="-13.0,-50.5 -3.5,-45.0 -126.4,26.0 -136.0,20.5" fill="#FFF7EC" opacity="1.00"/>
+  <polygon points="-1.7,-161.0 -24.2,-148.0 -29.4,-79.0 -22.5,-31.0 -19.1,-51.0 -13.9,-40.0 -8.7,-61.0 -1.7,-49.0" fill="#FFEFE6" opacity="0.92"/>
+  <polygon points="-121.2,-92.0 -143.8,-79.0 -143.8,33.0 -138.6,14.0 -133.4,29.0 -128.2,12.0 -121.2,26.0" fill="#FFEFE6" opacity="0.92"/>
+  <polyline points="-15.6,-145.0 -17.3,-50.0" fill="none" stroke="#F2D5C8" stroke-width="1.3" opacity="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="-128.2,-80.0 -128.2,14.0" fill="none" stroke="#F2D5C8" stroke-width="1.3" opacity="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="0.0,-164.0 -149.0,-78.0" fill="none" stroke="#C99A6B" stroke-width="3.0" opacity="0.95" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="0.0" cy="-164.0" r="3.5" fill="#A97748" opacity="1.00"/>
+  <circle cx="-149.0" cy="-78.0" r="3.5" fill="#A97748" opacity="1.00"/>
+  <polygon points="-186.2,-87.0 -129.8,-87.0 -121.8,-79.0 -121.8,-69.0 -129.8,-61.0 -186.2,-61.0 -194.2,-69.0 -194.2,-79.0" fill="#FFFFFF" stroke="#E2D5F6" stroke-width="1.2" opacity="0.96" class="tag"/>
+  <text x="-158.0" y="-73.5" font-size="11" font-weight="700" fill="#5B4580" text-anchor="middle" dominant-baseline="central" class="tag">🌿 관심사</text>
+  </g>
+  <g class="obj" data-cat="gift" role="button" tabindex="0" aria-label="선물상자 · 공공기관 기프티콘 설문">
+  <title>선물상자 · 공공기관 기프티콘 설문</title>
+  <polygon points="-31.2,-38.0 13.9,-64.0 121.2,-2.0 121.2,72.0 76.2,98.0 -31.2,36.0" fill="#FFFFFF" opacity="0.001" class="hit"/>
+  <polygon points="18.2,-154.5 23.4,-157.5 123.8,-99.5 123.8,-21.5 118.7,-18.5 18.2,-76.5" fill="#FFFFFF" opacity="0.001" class="hit"/>
+  <polygon points="20.8,-86.0 119.5,-29.0 119.5,-97.0 20.8,-154.0" fill="#DFC7AE" opacity="1.00"/>
+  <polygon points="23.8,-87.8 115.6,-34.8 115.6,-94.8 23.8,-147.8" fill="#FBF0DF" opacity="1.00"/>
+  <polygon points="31.0,-93.9 46.6,-84.9 46.6,-100.9 31.0,-109.9" fill="#FBF1B6" stroke="#DCC8B2" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polyline points="33.7,-97.5 44.1,-91.5" fill="none" stroke="#9C8A74" stroke-width="0.7" opacity="0.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="33.7,-102.5 44.1,-96.5" fill="none" stroke="#9C8A74" stroke-width="0.7" opacity="0.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="50.1,-78.9 64.8,-70.4 64.8,-85.4 50.1,-93.9" fill="#FBD5E4" stroke="#DCC8B2" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polyline points="52.7,-82.5 62.3,-77.0" fill="none" stroke="#9C8A74" stroke-width="0.7" opacity="0.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="52.7,-87.5 62.3,-82.0" fill="none" stroke="#9C8A74" stroke-width="0.7" opacity="0.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="69.1,-75.9 84.7,-66.9 84.7,-82.9 69.1,-91.9" fill="#DCCBF6" stroke="#DCC8B2" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polyline points="71.8,-79.5 82.2,-73.5" fill="none" stroke="#9C8A74" stroke-width="0.7" opacity="0.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="71.8,-84.5 82.2,-78.5" fill="none" stroke="#9C8A74" stroke-width="0.7" opacity="0.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="88.2,-58.9 102.0,-50.9 102.0,-65.9 88.2,-73.9" fill="#CBE8D8" stroke="#DCC8B2" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polyline points="90.8,-62.5 99.5,-57.5" fill="none" stroke="#9C8A74" stroke-width="0.7" opacity="0.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="90.8,-67.5 99.5,-62.5" fill="none" stroke="#9C8A74" stroke-width="0.7" opacity="0.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="37.9,-115.9 51.8,-107.9 51.8,-121.9 37.9,-129.9" fill="#FBD5E4" stroke="#DCC8B2" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polyline points="40.6,-119.5 49.3,-114.5" fill="none" stroke="#9C8A74" stroke-width="0.7" opacity="0.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="40.6,-124.5 49.3,-119.5" fill="none" stroke="#9C8A74" stroke-width="0.7" opacity="0.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="58.7,-99.9 74.3,-90.9 74.3,-106.9 58.7,-115.9" fill="#FBF1B6" stroke="#DCC8B2" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polyline points="61.4,-103.5 71.8,-97.5" fill="none" stroke="#9C8A74" stroke-width="0.7" opacity="0.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="61.4,-108.5 71.8,-102.5" fill="none" stroke="#9C8A74" stroke-width="0.7" opacity="0.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="81.2,-92.9 94.2,-85.4 94.2,-98.4 81.2,-105.9" fill="#DCCBF6" stroke="#DCC8B2" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polyline points="83.9,-96.5 91.7,-92.0" fill="none" stroke="#9C8A74" stroke-width="0.7" opacity="0.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="83.9,-101.5 91.7,-97.0" fill="none" stroke="#9C8A74" stroke-width="0.7" opacity="0.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="31.0,-125.9 41.4,-119.9 41.4,-129.9 31.0,-135.9" fill="#CBE8D8" stroke="#DCC8B2" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polyline points="33.7,-129.4 38.9,-126.5" fill="none" stroke="#9C8A74" stroke-width="0.7" opacity="0.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="33.7,-134.4 38.9,-131.4" fill="none" stroke="#9C8A74" stroke-width="0.7" opacity="0.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="93.4,-73.9 110.7,-63.9 110.7,-79.9 93.4,-89.9" fill="#FFFDF8" stroke="#E0CBB4" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <circle cx="-102.2" cy="-80.0" r="3.0" fill="#F5B9CE" opacity="1.00"/>
+  <circle cx="-38.1" cy="-98.0" r="1.9" fill="#E2708F" opacity="1.00"/>
+  <circle cx="-74.5" cy="-81.0" r="1.9" fill="#7E63B8" opacity="1.00"/>
+  <circle cx="-95.3" cy="-81.0" r="1.9" fill="#5FA283" opacity="1.00"/>
+  <ellipse cx="43.3" cy="53.0" rx="56.0" ry="18.0" fill="#3B2358" opacity="0.15" filter="url(#soft)"/>
+  <polygon points="-22.5,37.0 74.5,93.0 74.5,55.0 -22.5,-1.0" fill="#E4CFB6" stroke="#C8A582" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="112.6,71.0 74.5,93.0 74.5,55.0 112.6,33.0" fill="#F0DFCA" stroke="#C8A582" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="15.6,-23.0 112.6,33.0 74.5,55.0 -22.5,-1.0" fill="#FBF0E2" stroke="#C8A582" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="-29.4,-1.0 74.5,59.0 74.5,55.0 -29.4,-5.0" fill="#C1976A" stroke="#BC8F62" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="119.5,33.0 74.5,59.0 74.5,55.0 119.5,29.0" fill="#D3AB7E" stroke="#BC8F62" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="15.6,-31.0 119.5,29.0 74.5,55.0 -29.4,-5.0" fill="#E8C69F" stroke="#BC8F62" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="-17.3,30.0 72.7,82.0 72.7,56.0 -17.3,4.0" fill="#8E74C9" stroke="#B79CE4" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="76.2,80.0 72.7,82.0 72.7,56.0 76.2,54.0" fill="#B79CE4" stroke="#B79CE4" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="-13.9,2.0 76.2,54.0 72.7,56.0 -17.3,4.0" fill="#DCCBF6" stroke="#B79CE4" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polyline points="-17.3,18.0 72.7,70.0" fill="none" stroke="#C9A582" stroke-width="0.8" opacity="0.50" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="20.8" cy="39.0" r="1.7" fill="#F2C14E" opacity="1.00"/>
+  <circle cx="34.6" cy="47.0" r="1.7" fill="#F2C14E" opacity="1.00"/>
+  <polygon points="15.6,7.5 53.7,29.5 53.7,9.5 15.6,-12.5" fill="#8E74C9" stroke="#A98BD8" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="76.2,16.5 53.7,29.5 53.7,9.5 76.2,-3.5" fill="#B79CE4" stroke="#A98BD8" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="38.1,-25.5 76.2,-3.5 53.7,9.5 15.6,-12.5" fill="#DCCBF6" stroke="#A98BD8" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="32.9,17.5 38.1,20.5 38.1,0.5 32.9,-2.5" fill="#FFFDF6" opacity="1.00"/>
+  <polygon points="12.1,-12.5 53.7,11.5 53.7,6.5 12.1,-17.5" fill="#B79CE4" stroke="#B79CE4" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="79.7,-3.5 53.7,11.5 53.7,6.5 79.7,-8.5" fill="#DCCBF6" stroke="#B79CE4" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="38.1,-32.5 79.7,-8.5 53.7,6.5 12.1,-17.5" fill="#EFE6FD" stroke="#B79CE4" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="57.2,-21.5 62.4,-18.5 36.4,-3.5 31.2,-6.5" fill="#FFFDF6" opacity="1.00"/>
+  <polygon points="28.6,-27.0 70.1,-3.0 65.0,0.0 23.4,-24.0" fill="#FFFDF6" opacity="1.00"/>
+  <ellipse cx="38.8" cy="-16.5" rx="8.5" ry="5.5" fill="#F5B9CE" opacity="1.00" transform="rotate(-28.0 38.8 -16.5)"/>
+  <ellipse cx="54.8" cy="-16.5" rx="8.5" ry="5.5" fill="#F5B9CE" opacity="1.00" transform="rotate(28.0 54.8 -16.5)"/>
+  <ellipse cx="38.8" cy="-16.5" rx="5.0" ry="2.8" fill="#FBD3E2" opacity="1.00" transform="rotate(-28.0 38.8 -16.5)"/>
+  <ellipse cx="54.8" cy="-16.5" rx="5.0" ry="2.8" fill="#FBD3E2" opacity="1.00" transform="rotate(28.0 54.8 -16.5)"/>
+  <circle cx="46.8" cy="-15.5" r="3.4" fill="#E28FAC" opacity="1.00"/>
+  <polygon points="46.1,14.1 35.7,15.1 44.4,17.1" fill="#E28FAC" opacity="1.00"/>
+  <polygon points="56.5,20.1 54.8,26.1 51.3,21.1" fill="#E28FAC" opacity="1.00"/>
+  <polygon points="64.1,31.5 83.1,42.5 83.1,29.5 64.1,18.5" fill="#E28FAC" stroke="#E5A3B9" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="98.7,33.5 83.1,42.5 83.1,29.5 98.7,20.5" fill="#F5B9CE" stroke="#E5A3B9" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="79.7,9.5 98.7,20.5 83.1,29.5 64.1,18.5" fill="#FCE0EA" stroke="#E5A3B9" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="85.7,13.0 92.7,17.0 77.1,26.0 70.1,22.0" fill="#FFF7EC" opacity="1.00"/>
+  <polygon points="73.6,13.0 92.7,24.0 89.2,26.0 70.1,15.0" fill="#FFF7EC" opacity="1.00"/>
+  <polygon points="43.0,-1.0 89.0,-1.0 97.0,7.0 97.0,17.0 89.0,25.0 43.0,25.0 35.0,17.0 35.0,7.0" fill="#FFFFFF" stroke="#E2D5F6" stroke-width="1.2" opacity="0.96" class="tag"/>
+  <text x="66.0" y="12.5" font-size="11" font-weight="700" fill="#5B4580" text-anchor="middle" dominant-baseline="central" class="tag">🎁 설문</text>
+  </g>
+  <polygon points="173.2,-16.0 252.9,30.0 252.9,-14.0 173.2,-60.0" fill="#FFF7EC" opacity="1.00"/>
+  <polygon points="176.3,-17.8 249.1,24.2 249.1,-11.8 176.3,-53.8" fill="url(#gPoster)" opacity="1.00"/>
+  <circle cx="-197.5" cy="-32.0" r="8.0" fill="#FFE1A8" opacity="1.00"/>
+  <polygon points="179.6,-15.7 210.8,2.3 195.2,-24.7" fill="#C9AFE6" opacity="1.00"/>
+  <polygon points="198.7,-4.7 247.2,23.3 222.9,-14.7" fill="#B79CE4" opacity="1.00"/>
+  <polygon points="176.1,-17.7 248.9,24.3 248.9,19.3 176.1,-22.7" fill="#F6CBDC" opacity="0.60"/>
+  <polyline points="-181.9,-23.0 -181.9,-45.0" fill="none" stroke="#FFFFFF" stroke-width="1.0" opacity="0.40" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="-57.2,132.2 46.8,192.2 46.8,218.2 -12.1,252.2 -57.2,252.2 -161.1,192.2 -161.1,166.2 -102.2,132.2" fill="#F7EEDF" opacity="1.00"/>
+  <polygon points="-60.6,135.8 39.8,193.8 39.8,215.8 -15.6,247.8 -53.7,247.8 -154.2,189.8 -154.2,167.8 -98.7,135.8" fill="url(#gRug)" opacity="1.00"/>
+  <polygon points="-65.0,144.0 25.1,196.0 25.1,212.0 -21.7,239.0 -49.4,239.0 -139.4,187.0 -139.4,171.0 -92.7,144.0" fill="#EADDFB" opacity="0.45"/>
+  <circle cx="-84.9" cy="175.3" r="1.6" fill="#FFFFFF" opacity="0.45"/>
+  <circle cx="-57.2" cy="191.3" r="1.6" fill="#FFFFFF" opacity="0.45"/>
+  <circle cx="-29.4" cy="207.3" r="1.6" fill="#FFFFFF" opacity="0.45"/>
+  <circle cx="-91.8" cy="195.3" r="1.6" fill="#FFFFFF" opacity="0.45"/>
+  <circle cx="-64.1" cy="211.3" r="1.6" fill="#FFFFFF" opacity="0.45"/>
+  <circle cx="-50.2" cy="171.3" r="1.6" fill="#FFFFFF" opacity="0.45"/>
+  <circle cx="-22.5" cy="187.3" r="1.6" fill="#FFFFFF" opacity="0.45"/>
+  <g class="obj" data-cat="desk" role="button" tabindex="0" aria-label="책상 · 장학금과 근로">
+  <title>책상 · 장학금과 근로</title>
+  <polygon points="107.4,52.0 168.0,17.0 297.9,92.0 297.9,172.0 237.3,207.0 107.4,132.0" fill="#FFFFFF" opacity="0.001" class="hit"/>
+  <ellipse cx="202.6" cy="151.0" rx="78.0" ry="26.0" fill="#3B2358" opacity="0.16" filter="url(#soft)"/>
+  <polygon points="163.7,105.5 168.0,108.0 168.0,70.0 163.7,67.5" fill="#A97748" opacity="1.00"/>
+  <polygon points="172.3,105.5 168.0,108.0 168.0,70.0 172.3,67.5" fill="#A97748" opacity="1.00"/>
+  <polygon points="168.0,65.0 172.3,67.5 168.0,70.0 163.7,67.5" fill="#C99A6B" opacity="1.00"/>
+  <polygon points="278.0,171.5 282.3,174.0 282.3,136.0 278.0,133.5" fill="#A97748" opacity="1.00"/>
+  <polygon points="286.7,171.5 282.3,174.0 282.3,136.0 286.7,133.5" fill="#A97748" opacity="1.00"/>
+  <polygon points="282.3,131.0 286.7,133.5 282.3,136.0 278.0,133.5" fill="#C99A6B" opacity="1.00"/>
+  <polygon points="118.6,131.5 123.0,134.0 123.0,96.0 118.6,93.5" fill="#A97748" opacity="1.00"/>
+  <polygon points="127.3,131.5 123.0,134.0 123.0,96.0 127.3,93.5" fill="#A97748" opacity="1.00"/>
+  <polygon points="123.0,91.0 127.3,93.5 123.0,96.0 118.6,93.5" fill="#C99A6B" opacity="1.00"/>
+  <polygon points="233.0,197.5 237.3,200.0 237.3,162.0 233.0,159.5" fill="#A97748" opacity="1.00"/>
+  <polygon points="241.6,197.5 237.3,200.0 237.3,162.0 241.6,159.5" fill="#A97748" opacity="1.00"/>
+  <polygon points="237.3,157.0 241.6,159.5 237.3,162.0 233.0,159.5" fill="#C99A6B" opacity="1.00"/>
+  <polygon points="204.4,182.0 237.3,201.0 237.3,168.0 204.4,149.0" fill="#A97748" stroke="#BE9165" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="258.1,189.0 237.3,201.0 237.3,168.0 258.1,156.0" fill="#C99A6B" stroke="#BE9165" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="225.2,137.0 258.1,156.0 237.3,168.0 204.4,149.0" fill="#E7C6A0" stroke="#BE9165" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polyline points="204.4,166.0 237.3,185.0" fill="none" stroke="#B98C60" stroke-width="0.9" opacity="0.60" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="211.3" cy="161.0" r="1.6" fill="#F2C14E" opacity="1.00"/>
+  <polygon points="112.6,93.0 237.3,165.0 237.3,158.0 112.6,86.0" fill="#C99C6E" stroke="#BC8F62" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="292.7,133.0 237.3,165.0 237.3,158.0 292.7,126.0" fill="#DDB98C" stroke="#BC8F62" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="168.0,54.0 292.7,126.0 237.3,158.0 112.6,86.0" fill="#F3DAB8" stroke="#BC8F62" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="116.0,99.0 237.3,169.0 237.3,163.0 116.0,93.0" fill="#C1976A" opacity="1.00"/>
+  <polygon points="242.5,166.0 237.3,169.0 237.3,163.0 242.5,160.0" fill="#D3AB7E" opacity="1.00"/>
+  <polygon points="121.2,90.0 242.5,160.0 237.3,163.0 116.0,93.0" fill="#EDCEA6" opacity="1.00"/>
+  <polygon points="159.3,63.0 194.0,83.0 194.0,80.0 159.3,60.0" fill="#C69A6B" stroke="#BC8F62" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="206.1,76.0 194.0,83.0 194.0,80.0 206.1,73.0" fill="#D6AE7F" stroke="#BC8F62" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="171.5,53.0 206.1,73.0 194.0,80.0 159.3,60.0" fill="#EFD3AC" stroke="#BC8F62" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="163.7,60.5 186.2,73.5 186.2,69.9 163.7,56.9" fill="#6BA888" opacity="1.00"/>
+  <polygon points="194.9,68.5 186.2,73.5 186.2,69.9 194.9,64.9" fill="#93C9AB" opacity="1.00"/>
+  <polygon points="172.3,51.9 194.9,64.9 186.2,69.9 163.7,56.9" fill="#C4E4D2" opacity="1.00"/>
+  <polygon points="162.6,57.5 185.2,70.5 185.2,66.9 162.6,53.9" fill="#E28FAC" opacity="1.00"/>
+  <polygon points="193.8,65.5 185.2,70.5 185.2,66.9 193.8,61.9" fill="#F5B9CE" opacity="1.00"/>
+  <polygon points="171.3,48.9 193.8,61.9 185.2,66.9 162.6,53.9" fill="#FCE0EA" opacity="1.00"/>
+  <polygon points="161.6,54.5 184.1,67.5 184.1,63.9 161.6,50.9" fill="#D9A22F" opacity="1.00"/>
+  <polygon points="192.8,62.5 184.1,67.5 184.1,63.9 192.8,58.9" fill="#F2C14E" opacity="1.00"/>
+  <polygon points="170.3,45.9 192.8,58.9 184.1,63.9 161.6,50.9" fill="#FFF1DA" opacity="1.00"/>
+  <polygon points="190.5,76.6 254.6,113.6 228.6,128.6 164.5,91.6" fill="#FBF3E6" opacity="1.00"/>
+  <polygon points="174.1,96.1 220.8,123.1 220.8,120.5 174.1,93.5" fill="#D6CEE4" stroke="#B9AFCE" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="240.8,111.6 220.8,123.1 220.8,120.5 240.8,109.0" fill="#C6BDD9" stroke="#B9AFCE" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="194.0,82.0 240.8,109.0 220.8,120.5 174.1,93.5" fill="#E7E2F2" stroke="#B9AFCE" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polyline points="194.0,85.8 233.8,108.8" fill="none" stroke="#ADA2C8" stroke-width="0.8" opacity="0.50" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="190.2,88.0 230.0,111.0" fill="none" stroke="#ADA2C8" stroke-width="0.8" opacity="0.50" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="186.4,90.2 226.2,113.2" fill="none" stroke="#ADA2C8" stroke-width="0.8" opacity="0.50" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="182.6,92.4 222.4,115.4" fill="none" stroke="#ADA2C8" stroke-width="0.8" opacity="0.50" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="195.7,83.0 240.8,109.0 240.8,82.0 195.7,56.0" fill="#E2DBEF" stroke="#B0A5C8" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="244.2,107.0 240.8,109.0 240.8,82.0 244.2,80.0" fill="#B9AFCE" stroke="#B0A5C8" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="199.2,54.0 244.2,80.0 240.8,82.0 195.7,56.0" fill="#D6CEE4" stroke="#B0A5C8" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="200.0,82.1 236.3,103.1 236.3,84.1 200.0,63.1" fill="url(#gScreen)" opacity="1.00"/>
+  <polygon points="203.5,80.0 229.5,95.0 229.5,93.6 203.5,78.6" fill="#FFFFFF" opacity="0.75"/>
+  <polygon points="203.5,75.5 220.8,85.5 220.8,84.1 203.5,74.1" fill="#FFFFFF" opacity="0.55"/>
+  <polygon points="203.5,71.0 213.9,77.0 213.9,75.6 203.5,69.6" fill="#FFFFFF" opacity="0.45"/>
+  <polygon points="203.5,66.5 224.3,78.5 224.3,77.1 203.5,65.1" fill="#FFFFFF" opacity="0.35"/>
+  <polygon points="250.2,128.8 250.4,128.2 250.7,127.6 251.3,127.0 252.0,126.5 252.9,126.1 253.9,125.8 254.9,125.6 256.1,125.5 257.2,125.5 258.3,125.6 259.3,125.9 260.3,126.3 261.1,126.7 261.7,127.3 262.1,127.9 262.4,128.5 262.5,129.2 262.5,122.2 262.3,122.8 261.9,123.4 261.4,124.0 260.7,124.5 259.8,124.9 258.8,125.2 257.7,125.4 256.6,125.5 255.5,125.5 254.4,125.4 253.4,125.1 252.4,124.7 251.6,124.3 251.0,123.7 250.5,123.1 250.3,122.5 250.2,121.8" fill="#FFF7EC" opacity="1.00"/>
+  <polygon points="260.7,124.5 259.8,124.9 258.8,125.2 257.7,125.4 256.6,125.5 255.5,125.5 254.4,125.4 253.4,125.1 252.4,124.7 251.6,124.3 251.0,123.7 250.5,123.1 250.3,122.5 250.2,121.8 250.4,121.2 250.7,120.6 251.3,120.0 252.0,119.5 252.9,119.1 253.9,118.8 254.9,118.6 256.1,118.5 257.2,118.5 258.3,118.6 259.3,118.9 260.3,119.3 261.1,119.7 261.7,120.3 262.1,120.9 262.4,121.5 262.5,122.2 262.3,122.8 261.9,123.4 261.4,124.0" fill="#FFFBF2" opacity="1.00"/>
+  <ellipse cx="256.3" cy="122.0" rx="5.0" ry="2.5" fill="#F4E3CA" opacity="1.00"/>
+  <circle cx="261.1" cy="128.2" r="3.2" fill="none" stroke="#F3E4D2" stroke-width="1.5" opacity="1.00"/>
+  <polygon points="138.9,87.9 139.0,87.4 139.3,86.9 139.7,86.4 140.3,86.0 141.0,85.7 141.8,85.4 142.6,85.2 143.5,85.2 144.4,85.2 145.3,85.3 146.1,85.5 146.9,85.8 147.5,86.2 148.0,86.6 148.4,87.1 148.6,87.6 148.7,88.1 148.7,79.6 148.5,80.1 148.2,80.6 147.8,81.1 147.2,81.5 146.5,81.8 145.7,82.1 144.9,82.3 144.0,82.3 143.1,82.3 142.2,82.2 141.4,82.0 140.6,81.7 140.0,81.3 139.5,80.9 139.1,80.4 138.9,79.9 138.9,79.4" fill="#B79CE4" opacity="1.00"/>
+  <polygon points="147.2,81.5 146.5,81.8 145.7,82.1 144.9,82.3 144.0,82.3 143.1,82.3 142.2,82.2 141.4,82.0 140.6,81.7 140.0,81.3 139.5,80.9 139.1,80.4 138.9,79.9 138.9,79.4 139.0,78.9 139.3,78.4 139.7,77.9 140.3,77.5 141.0,77.2 141.8,76.9 142.6,76.7 143.5,76.7 144.4,76.7 145.3,76.8 146.1,77.0 146.9,77.3 147.5,77.7 148.0,78.1 148.4,78.6 148.6,79.1 148.7,79.6 148.5,80.1 148.2,80.6 147.8,81.1" fill="#EFE6FD" opacity="1.00"/>
+  <polyline points="142.9,79.0 142.0,71.0" fill="none" stroke="#8E74C9" stroke-width="1.5" opacity="1.00" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="143.8,81.5 145.5,78.5" fill="none" stroke="#F2C14E" stroke-width="1.5" opacity="1.00" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="234.9,145.8 235.0,145.2 235.4,144.6 235.9,144.1 236.6,143.6 237.4,143.2 238.4,142.9 239.4,142.7 240.5,142.6 241.6,142.6 242.6,142.8 243.6,143.0 244.5,143.4 245.3,143.8 245.9,144.3 246.3,144.9 246.6,145.5 246.6,146.2 246.6,140.7 246.5,141.3 246.1,141.9 245.6,142.4 244.9,142.9 244.1,143.3 243.1,143.6 242.1,143.8 241.0,143.9 239.9,143.9 238.9,143.7 237.9,143.5 237.0,143.1 236.2,142.7 235.6,142.2 235.2,141.6 234.9,141.0 234.9,140.3" fill="#DFA084" opacity="1.00"/>
+  <polygon points="244.9,142.9 244.1,143.3 243.1,143.6 242.1,143.8 241.0,143.9 239.9,143.9 238.9,143.7 237.9,143.5 237.0,143.1 236.2,142.7 235.6,142.2 235.2,141.6 234.9,141.0 234.9,140.3 235.0,139.7 235.4,139.1 235.9,138.6 236.6,138.1 237.4,137.7 238.4,137.4 239.4,137.2 240.5,137.1 241.6,137.1 242.6,137.3 243.6,137.5 244.5,137.9 245.3,138.3 245.9,138.8 246.3,139.4 246.6,140.0 246.6,140.7 246.5,141.3 246.1,141.9 245.6,142.4" fill="#F7C9A8" opacity="1.00"/>
+  <ellipse cx="237.8" cy="132.5" rx="3.8" ry="7.5" fill="#93C9AB" opacity="1.00" transform="rotate(-22.0 237.8 132.5)"/>
+  <ellipse cx="244.8" cy="130.5" rx="3.8" ry="8.5" fill="#6BA888" opacity="1.00" transform="rotate(16.0 244.8 130.5)"/>
+  <ellipse cx="234.8" cy="135.5" rx="2.8" ry="5.5" fill="#C4E4D2" opacity="1.00" transform="rotate(-55.0 234.8 135.5)"/>
+  <polygon points="165.2,75.0 242.8,75.0 250.8,83.0 250.8,93.0 242.8,101.0 165.2,101.0 157.2,93.0 157.2,83.0" fill="#FFFFFF" stroke="#E2D5F6" stroke-width="1.2" opacity="0.96" class="tag"/>
+  <text x="204.0" y="88.5" font-size="11" font-weight="700" fill="#5B4580" text-anchor="middle" dominant-baseline="central" class="tag">💻 장학·근로</text>
+  </g>
+  <g class="obj" data-cat="desk" role="button" tabindex="0" aria-label="의자 · 장학금과 근로">
+  <title>의자 · 장학금과 근로</title>
+  <polygon points="114.3,120.0 143.8,103.0 194.0,132.0 194.0,190.0 164.5,207.0 114.3,178.0" fill="#FFFFFF" opacity="0.001" class="hit"/>
+  <ellipse cx="152.4" cy="184.0" rx="33.0" ry="13.0" fill="#3B2358" opacity="0.13" filter="url(#soft)"/>
+  <polygon points="141.6,172.2 145.5,174.5 145.5,154.5 141.6,152.2" fill="#A97748" opacity="1.00"/>
+  <polygon points="149.4,172.2 145.5,174.5 145.5,154.5 149.4,152.2" fill="#A97748" opacity="1.00"/>
+  <polygon points="145.5,150.0 149.4,152.2 145.5,154.5 141.6,152.2" fill="#C99A6B" opacity="1.00"/>
+  <polygon points="170.2,188.8 174.1,191.0 174.1,171.0 170.2,168.8" fill="#A97748" opacity="1.00"/>
+  <polygon points="178.0,188.8 174.1,191.0 174.1,171.0 178.0,168.8" fill="#A97748" opacity="1.00"/>
+  <polygon points="174.1,166.5 178.0,168.8 174.1,171.0 170.2,168.8" fill="#C99A6B" opacity="1.00"/>
+  <polygon points="126.0,181.2 129.9,183.5 129.9,163.5 126.0,161.2" fill="#A97748" opacity="1.00"/>
+  <polygon points="133.8,181.2 129.9,183.5 129.9,163.5 133.8,161.2" fill="#A97748" opacity="1.00"/>
+  <polygon points="129.9,159.0 133.8,161.2 129.9,163.5 126.0,161.2" fill="#C99A6B" opacity="1.00"/>
+  <polygon points="154.6,197.8 158.5,200.0 158.5,180.0 154.6,177.8" fill="#A97748" opacity="1.00"/>
+  <polygon points="162.4,197.8 158.5,200.0 158.5,180.0 162.4,177.8" fill="#A97748" opacity="1.00"/>
+  <polygon points="158.5,175.5 162.4,177.8 158.5,180.0 154.6,177.8" fill="#C99A6B" opacity="1.00"/>
+  <polygon points="121.2,158.0 164.5,183.0 164.5,179.0 121.2,154.0" fill="#A97748" stroke="#BE9165" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="187.1,170.0 164.5,183.0 164.5,179.0 187.1,166.0" fill="#C99A6B" stroke="#BE9165" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="143.8,141.0 187.1,166.0 164.5,179.0 121.2,154.0" fill="#E7C6A0" stroke="#BE9165" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="124.7,154.0 164.5,177.0 164.5,174.0 124.7,151.0" fill="#8E74C9" opacity="1.00"/>
+  <polygon points="183.6,166.0 164.5,177.0 164.5,174.0 183.6,163.0" fill="#B79CE4" opacity="1.00"/>
+  <polygon points="143.8,140.0 183.6,163.0 164.5,174.0 124.7,151.0" fill="#DCCBF6" opacity="1.00"/>
+  <polygon points="123.8,152.5 163.7,175.5 163.7,149.5 123.8,126.5" fill="#A97748" opacity="1.00"/>
+  <polygon points="168.0,173.0 163.7,175.5 163.7,149.5 168.0,147.0" fill="#A97748" opacity="1.00"/>
+  <polygon points="128.2,124.0 168.0,147.0 163.7,149.5 123.8,126.5" fill="#C99A6B" opacity="1.00"/>
+  <polygon points="126.4,150.0 161.1,170.0 161.1,152.0 126.4,132.0" fill="#8E74C9" opacity="1.00"/>
+  <polygon points="166.3,167.0 161.1,170.0 161.1,152.0 166.3,149.0" fill="#B79CE4" opacity="1.00"/>
+  <polygon points="131.6,129.0 166.3,149.0 161.1,152.0 126.4,132.0" fill="#DCCBF6" opacity="1.00"/>
+  <polygon points="125.6,129.5 161.9,150.5 161.9,146.5 125.6,125.5" fill="#8E74C9" opacity="1.00"/>
+  <polygon points="168.0,147.0 161.9,150.5 161.9,146.5 168.0,143.0" fill="#8E74C9" opacity="1.00"/>
+  <polygon points="131.6,122.0 168.0,143.0 161.9,146.5 125.6,125.5" fill="#B79CE4" opacity="1.00"/>
+  </g>
+  <g class="obj" data-cat="beauty" role="button" tabindex="0" aria-label="화장대 · 화장품 샘플과 체험단">
+  <title>화장대 · 화장품 샘플과 체험단</title>
+  <polygon points="-254.6,25.0 -147.2,-37.0 -88.3,-3.0 -88.3,117.0 -195.7,179.0 -254.6,145.0" fill="#FFFFFF" opacity="0.001" class="hit"/>
+  <ellipse cx="-174.1" cy="130.5" rx="48.0" ry="22.0" fill="#3B2358" opacity="0.15" filter="url(#soft)"/>
+  <polygon points="-246.0,144.0 -195.7,173.0 -195.7,133.0 -246.0,104.0" fill="#E2CCB2" stroke="#C8A582" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="-100.5,118.0 -195.7,173.0 -195.7,133.0 -100.5,78.0" fill="#EFDDC7" stroke="#C8A582" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="-150.7,49.0 -100.5,78.0 -195.7,133.0 -246.0,104.0" fill="#FBF0E2" stroke="#C8A582" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="-252.9,104.0 -197.5,136.0 -197.5,132.0 -252.9,100.0" fill="#C1976A" stroke="#BC8F62" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="-95.3,77.0 -197.5,136.0 -197.5,132.0 -95.3,73.0" fill="#D3AB7E" stroke="#BC8F62" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="-150.7,41.0 -95.3,73.0 -197.5,132.0 -252.9,100.0" fill="#E8C69F" stroke="#BC8F62" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="-237.3,135.0 -192.3,161.0 -192.3,135.0 -237.3,109.0" fill="#8E74C9" stroke="#B79CE4" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="-188.8,159.0 -192.3,161.0 -192.3,135.0 -188.8,133.0" fill="#B79CE4" stroke="#B79CE4" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="-233.8,107.0 -188.8,133.0 -192.3,135.0 -237.3,109.0" fill="#DCCBF6" stroke="#B79CE4" stroke-width="0.4" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polyline points="-237.3,122.0 -192.3,148.0" fill="none" stroke="#C9A582" stroke-width="0.8" opacity="0.50" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="-223.4" cy="129.0" r="1.6" fill="#F2C14E" opacity="1.00"/>
+  <circle cx="-209.6" cy="137.0" r="1.6" fill="#F2C14E" opacity="1.00"/>
+  <ellipse cx="-200.1" cy="37.5" rx="23.0" ry="38.0" fill="#C99A6B" opacity="1.00"/>
+  <ellipse cx="-200.1" cy="37.5" rx="20.0" ry="34.5" fill="#B79CE4" opacity="1.00"/>
+  <ellipse cx="-200.1" cy="37.5" rx="17.0" ry="31.0" fill="url(#gMirror)" opacity="1.00"/>
+  <polygon points="-184.5,6.5 -188.8,21.0 -186.2,25.5 -181.9,11.0" fill="#FFFFFF" opacity="0.65"/>
+  <ellipse cx="-200.1" cy="74.5" rx="15.0" ry="5.0" fill="#A97748" opacity="0.35"/>
+  <polygon points="-166.3,64.5 -158.5,69.0 -158.5,58.0 -166.3,53.5" fill="#E28FAC" opacity="1.00"/>
+  <polygon points="-151.6,65.0 -158.5,69.0 -158.5,58.0 -151.6,54.0" fill="#F5B9CE" opacity="1.00"/>
+  <polygon points="-159.3,49.5 -151.6,54.0 -158.5,58.0 -166.3,53.5" fill="#FCE0EA" opacity="1.00"/>
+  <polygon points="-160.7,53.3 -157.6,55.1 -157.6,51.5 -160.7,49.7" fill="#D9A22F" opacity="1.00"/>
+  <polygon points="-154.5,53.3 -157.6,55.1 -157.6,51.5 -154.5,49.7" fill="#D9A22F" opacity="1.00"/>
+  <polygon points="-157.6,47.9 -154.5,49.7 -157.6,51.5 -160.7,49.7" fill="#F2C14E" opacity="1.00"/>
+  <polygon points="-137.5,72.3 -137.4,71.7 -137.0,71.1 -136.5,70.6 -135.8,70.1 -135.0,69.7 -134.0,69.4 -133.0,69.2 -131.9,69.1 -130.8,69.1 -129.8,69.3 -128.8,69.5 -127.9,69.9 -127.1,70.3 -126.5,70.8 -126.1,71.4 -125.8,72.0 -125.8,72.7 -125.8,62.2 -125.9,62.8 -126.3,63.4 -126.8,63.9 -127.5,64.4 -128.3,64.8 -129.3,65.1 -130.3,65.3 -131.4,65.4 -132.4,65.4 -133.5,65.2 -134.5,65.0 -135.4,64.6 -136.2,64.2 -136.8,63.7 -137.2,63.1 -137.5,62.5 -137.5,61.8" fill="#B79CE4" opacity="1.00"/>
+  <polygon points="-127.5,64.4 -128.3,64.8 -129.3,65.1 -130.3,65.3 -131.4,65.4 -132.4,65.4 -133.5,65.2 -134.5,65.0 -135.4,64.6 -136.2,64.2 -136.8,63.7 -137.2,63.1 -137.5,62.5 -137.5,61.8 -137.4,61.2 -137.0,60.6 -136.5,60.1 -135.8,59.6 -135.0,59.2 -134.0,58.9 -133.0,58.7 -131.9,58.6 -130.8,58.6 -129.8,58.8 -128.8,59.0 -127.9,59.4 -127.1,59.8 -126.5,60.3 -126.1,60.9 -125.8,61.5 -125.8,62.2 -125.9,62.8 -126.3,63.4 -126.8,63.9" fill="#EFE6FD" opacity="1.00"/>
+  <polygon points="-152.4,83.4 -152.2,82.8 -151.9,82.3 -151.5,81.8 -150.9,81.4 -150.1,81.0 -149.3,80.8 -148.4,80.6 -147.5,80.5 -146.5,80.6 -145.6,80.7 -144.7,80.9 -143.9,81.2 -143.3,81.6 -142.7,82.1 -142.3,82.6 -142.1,83.1 -142.1,83.6 -142.1,77.6 -142.2,78.2 -142.5,78.7 -143.0,79.2 -143.6,79.6 -144.3,80.0 -145.1,80.2 -146.0,80.4 -147.0,80.5 -147.9,80.4 -148.9,80.3 -149.7,80.1 -150.5,79.8 -151.2,79.4 -151.7,78.9 -152.1,78.4 -152.3,77.9 -152.4,77.4" fill="#F2C14E" opacity="1.00"/>
+  <polygon points="-143.6,79.6 -144.3,80.0 -145.1,80.2 -146.0,80.4 -147.0,80.5 -147.9,80.4 -148.9,80.3 -149.7,80.1 -150.5,79.8 -151.2,79.4 -151.7,78.9 -152.1,78.4 -152.3,77.9 -152.4,77.4 -152.2,76.8 -151.9,76.3 -151.5,75.8 -150.9,75.4 -150.1,75.0 -149.3,74.8 -148.4,74.6 -147.5,74.5 -146.5,74.6 -145.6,74.7 -144.7,74.9 -143.9,75.2 -143.3,75.6 -142.7,76.1 -142.3,76.6 -142.1,77.1 -142.1,77.6 -142.2,78.2 -142.5,78.7 -143.0,79.2" fill="#FFF3DA" opacity="1.00"/>
+  <polygon points="-203.5,86.0 -190.5,93.5 -190.5,90.9 -203.5,83.4" fill="#F3E4D2" opacity="1.00"/>
+  <polygon points="-181.0,88.0 -190.5,93.5 -190.5,90.9 -181.0,85.4" fill="#F3E4D2" opacity="1.00"/>
+  <polygon points="-194.0,77.9 -181.0,85.4 -190.5,90.9 -203.5,83.4" fill="#FFFBF2" opacity="1.00"/>
+  <polygon points="-181.8,104.4 -181.7,103.8 -181.4,103.3 -180.9,102.8 -180.3,102.4 -179.6,102.0 -178.7,101.8 -177.8,101.6 -176.9,101.5 -176.0,101.6 -175.0,101.7 -174.2,101.9 -173.4,102.2 -172.7,102.6 -172.2,103.1 -171.8,103.6 -171.6,104.1 -171.5,104.6 -171.5,91.1 -171.7,91.7 -172.0,92.2 -172.4,92.7 -173.0,93.1 -173.8,93.5 -174.6,93.7 -175.5,93.9 -176.4,94.0 -177.4,93.9 -178.3,93.8 -179.2,93.6 -180.0,93.3 -180.6,92.9 -181.2,92.4 -181.5,91.9 -181.8,91.4 -181.8,90.9" fill="#E2D0F2" opacity="1.00"/>
+  <polygon points="-173.0,93.1 -173.8,93.5 -174.6,93.7 -175.5,93.9 -176.4,94.0 -177.4,93.9 -178.3,93.8 -179.2,93.6 -180.0,93.3 -180.6,92.9 -181.2,92.4 -181.5,91.9 -181.8,91.4 -181.8,90.9 -181.7,90.3 -181.4,89.8 -180.9,89.3 -180.3,88.9 -179.6,88.5 -178.7,88.3 -177.8,88.1 -176.9,88.0 -176.0,88.1 -175.0,88.2 -174.2,88.4 -173.4,88.7 -172.7,89.1 -172.2,89.6 -171.8,90.1 -171.6,90.6 -171.5,91.1 -171.7,91.7 -172.0,92.2 -172.4,92.7" fill="#F2E6F9" opacity="1.00"/>
+  <polyline points="-176.7,91.0 -176.7,83.0" fill="none" stroke="#A97748" stroke-width="1.3" opacity="1.00" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="-176.7,93.0 -175.8,88.5" fill="none" stroke="#E28FAC" stroke-width="1.3" opacity="1.00" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="-140.3" cy="169.0" rx="22.0" ry="9.0" fill="#3B2358" opacity="0.12" filter="url(#soft)"/>
+  <polygon points="-146.7,163.7 -143.8,165.4 -143.8,147.4 -146.7,145.7" fill="#A97748" opacity="1.00"/>
+  <polygon points="-140.8,163.7 -143.8,165.4 -143.8,147.4 -140.8,145.7" fill="#A97748" opacity="1.00"/>
+  <polygon points="-143.8,144.0 -140.8,145.7 -143.8,147.4 -146.7,145.7" fill="#C99A6B" opacity="1.00"/>
+  <polygon points="-131.1,172.7 -128.2,174.4 -128.2,156.4 -131.1,154.7" fill="#A97748" opacity="1.00"/>
+  <polygon points="-125.2,172.7 -128.2,174.4 -128.2,156.4 -125.2,154.7" fill="#A97748" opacity="1.00"/>
+  <polygon points="-128.2,153.0 -125.2,154.7 -128.2,156.4 -131.1,154.7" fill="#C99A6B" opacity="1.00"/>
+  <polygon points="-150.2,174.7 -147.2,176.4 -147.2,158.4 -150.2,156.7" fill="#A97748" opacity="1.00"/>
+  <polygon points="-144.3,174.7 -147.2,176.4 -147.2,158.4 -144.3,156.7" fill="#A97748" opacity="1.00"/>
+  <polygon points="-147.2,155.0 -144.3,156.7 -147.2,158.4 -150.2,156.7" fill="#C99A6B" opacity="1.00"/>
+  <polygon points="-159.9,150.5 -159.4,148.4 -158.2,146.4 -156.5,144.6 -154.2,143.0 -151.4,141.7 -148.2,140.7 -144.8,140.0 -141.2,139.7 -137.6,139.8 -134.1,140.3 -130.8,141.1 -127.8,142.3 -125.2,143.8 -123.2,145.5 -121.7,147.4 -120.9,149.4 -120.7,151.5 -120.7,144.5 -121.2,146.6 -122.4,148.6 -124.1,150.4 -126.4,152.0 -129.2,153.3 -132.4,154.3 -135.8,155.0 -139.4,155.3 -143.0,155.2 -146.5,154.7 -149.8,153.9 -152.8,152.7 -155.4,151.2 -157.4,149.5 -158.9,147.6 -159.7,145.6 -159.9,143.5" fill="#F5B9CE" opacity="1.00"/>
+  <polygon points="-126.4,152.0 -129.2,153.3 -132.4,154.3 -135.8,155.0 -139.4,155.3 -143.0,155.2 -146.5,154.7 -149.8,153.9 -152.8,152.7 -155.4,151.2 -157.4,149.5 -158.9,147.6 -159.7,145.6 -159.9,143.5 -159.4,141.4 -158.2,139.4 -156.5,137.6 -154.2,136.0 -151.4,134.7 -148.2,133.7 -144.8,133.0 -141.2,132.7 -137.6,132.8 -134.1,133.3 -130.8,134.1 -127.8,135.3 -125.2,136.8 -123.2,138.5 -121.7,140.4 -120.9,142.4 -120.7,144.5 -121.2,146.6 -122.4,148.6 -124.1,150.4" fill="#FCE0EA" opacity="1.00"/>
+  <ellipse cx="-140.3" cy="144.0" rx="14.0" ry="6.2" fill="#FCE9F0" opacity="1.00"/>
+  <circle cx="-206.1" cy="-9.0" r="10.5" fill="#EFDFFA" stroke="#C9B0E8" stroke-width="1.6" opacity="1.00"/>
+  <circle cx="-206.1" cy="-9.0" r="8.2" fill="#FFFCF4" opacity="1.00"/>
+  <polyline points="-206.1,-9.0 -204.9,-14.4" fill="none" stroke="#8E74C9" stroke-width="1.3" opacity="0.90" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="-206.1,-9.0 -201.7,-7.8" fill="none" stroke="#8E74C9" stroke-width="1.1" opacity="0.90" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="-229.0,17.0 -183.0,17.0 -175.0,25.0 -175.0,35.0 -183.0,43.0 -229.0,43.0 -237.0,35.0 -237.0,25.0" fill="#FFFFFF" stroke="#E2D5F6" stroke-width="1.2" opacity="0.96" class="tag"/>
+  <text x="-206.0" y="30.5" font-size="11" font-weight="700" fill="#5B4580" text-anchor="middle" dominant-baseline="central" class="tag">💄 뷰티</text>
+  </g>
+  <g class="obj" data-cat="coin" role="button" tabindex="0" aria-label="돼지저금통 · 네이버페이 포인트">
+  <title>돼지저금통 · 네이버페이 포인트</title>
+  <polygon points="-45.0,104.0 13.9,70.0 72.8,104.0 72.8,168.0 13.9,202.0 -45.0,168.0" fill="#FFFFFF" opacity="0.001" class="hit"/>
+  <ellipse cx="-17.3" cy="186.0" rx="36.0" ry="14.0" fill="#3B2358" opacity="0.15" filter="url(#soft)"/>
+  <polygon points="-21.7,164.5 -17.3,167.0 -17.3,145.0 -21.7,142.5" fill="#A97748" opacity="1.00"/>
+  <polygon points="-13.0,164.5 -17.3,167.0 -17.3,145.0 -13.0,142.5" fill="#A97748" opacity="1.00"/>
+  <polygon points="-17.3,140.0 -13.0,142.5 -17.3,145.0 -21.7,142.5" fill="#C99A6B" opacity="1.00"/>
+  <polygon points="14.7,185.5 19.1,188.0 19.1,166.0 14.7,163.5" fill="#A97748" opacity="1.00"/>
+  <polygon points="23.4,185.5 19.1,188.0 19.1,166.0 23.4,163.5" fill="#A97748" opacity="1.00"/>
+  <polygon points="19.1,161.0 23.4,163.5 19.1,166.0 14.7,163.5" fill="#C99A6B" opacity="1.00"/>
+  <polygon points="-58.0,185.5 -53.7,188.0 -53.7,166.0 -58.0,163.5" fill="#A97748" opacity="1.00"/>
+  <polygon points="-49.4,185.5 -53.7,188.0 -53.7,166.0 -49.4,163.5" fill="#A97748" opacity="1.00"/>
+  <polygon points="-53.7,161.0 -49.4,163.5 -53.7,166.0 -58.0,163.5" fill="#C99A6B" opacity="1.00"/>
+  <polygon points="-21.7,206.5 -17.3,209.0 -17.3,187.0 -21.7,184.5" fill="#A97748" opacity="1.00"/>
+  <polygon points="-13.0,206.5 -17.3,209.0 -17.3,187.0 -13.0,184.5" fill="#A97748" opacity="1.00"/>
+  <polygon points="-17.3,182.0 -13.0,184.5 -17.3,187.0 -21.7,184.5" fill="#C99A6B" opacity="1.00"/>
+  <polygon points="-69.3,164.0 -17.3,194.0 -17.3,190.0 -69.3,160.0" fill="#A97748" stroke="#BE9165" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="34.6,164.0 -17.3,194.0 -17.3,190.0 34.6,160.0" fill="#C99A6B" stroke="#BE9165" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="-17.3,130.0 34.6,160.0 -17.3,190.0 -69.3,160.0" fill="#E7C6A0" stroke="#BE9165" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="-65.8,160.0 -17.3,188.0 -17.3,186.0 -65.8,158.0" fill="#DCCBF6" opacity="1.00"/>
+  <polygon points="31.2,160.0 -17.3,188.0 -17.3,186.0 31.2,158.0" fill="#DCCBF6" opacity="1.00"/>
+  <polygon points="-17.3,130.0 31.2,158.0 -17.3,186.0 -65.8,158.0" fill="#EFE6FD" opacity="1.00"/>
+  <ellipse cx="-48.5" cy="157.4" rx="5.6" ry="2.7" fill="#F2C14E" stroke="#D9A22F" stroke-width="0.7" opacity="1.00"/>
+  <ellipse cx="-45.0" cy="163.4" rx="5.6" ry="2.7" fill="#F2C14E" stroke="#D9A22F" stroke-width="0.7" opacity="1.00"/>
+  <ellipse cx="-48.5" cy="149.4" rx="5.6" ry="2.7" fill="#F2C14E" stroke="#D9A22F" stroke-width="0.7" opacity="1.00"/>
+  <ellipse cx="-12.1" cy="148.0" rx="24.0" ry="19.0" fill="#E28FAC" opacity="1.00"/>
+  <ellipse cx="-13.1" cy="145.0" rx="22.0" ry="17.0" fill="#F5B9CE" opacity="1.00"/>
+  <ellipse cx="-16.1" cy="140.0" rx="14.0" ry="9.0" fill="#FBD8E5" opacity="0.85"/>
+  <ellipse cx="-25.1" cy="160.0" rx="4.2" ry="3.6" fill="#E28FAC" opacity="1.00"/>
+  <ellipse cx="-16.1" cy="160.0" rx="4.2" ry="3.6" fill="#E28FAC" opacity="1.00"/>
+  <ellipse cx="-5.1" cy="160.0" rx="4.2" ry="3.6" fill="#E28FAC" opacity="1.00"/>
+  <ellipse cx="2.9" cy="160.0" rx="4.2" ry="3.6" fill="#E28FAC" opacity="1.00"/>
+  <ellipse cx="6.9" cy="146.0" rx="6.6" ry="5.2" fill="#E28FAC" opacity="1.00"/>
+  <circle cx="5.9" cy="145.0" r="1.1" fill="#B96A87" opacity="1.00"/>
+  <circle cx="9.9" cy="145.0" r="1.1" fill="#B96A87" opacity="1.00"/>
+  <polygon points="-133.5,53.9 -123.1,54.9 -128.3,59.9" fill="#E28FAC" opacity="1.00"/>
+  <polygon points="-127.4,59.4 -116.2,59.9 -121.4,64.9" fill="#E28FAC" opacity="1.00"/>
+  <circle cx="-6.1" cy="141.0" r="1.2" fill="#7A4E60" opacity="1.00"/>
+  <polyline points="-15.1,137.0 -1.1,137.0" fill="none" stroke="#B96A87" stroke-width="1.3" opacity="0.90" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="-127.4,59.4 -116.2,63.9 -121.4,66.9 -132.6,62.4" fill="#F2C14E" opacity="1.00"/>
+  <polyline points="8.9,151.0 14.9,147.0 13.9,142.0" fill="none" stroke="#E28FAC" stroke-width="2.2" opacity="1.00" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="-36.2,105.0 20.2,105.0 28.2,113.0 28.2,123.0 20.2,131.0 -36.2,131.0 -44.2,123.0 -44.2,113.0" fill="#FFFFFF" stroke="#E2D5F6" stroke-width="1.2" opacity="0.96" class="tag"/>
+  <text x="-8.0" y="118.5" font-size="11" font-weight="700" fill="#5B4580" text-anchor="middle" dominant-baseline="central" class="tag">💰 포인트</text>
+  </g>
+  <g class="obj" data-cat="parcel" role="button" tabindex="0" aria-label="택배 상자 · 배송과 쇼핑">
+  <title>택배 상자 · 배송과 쇼핑</title>
+  <polygon points="-31.2,182.0 38.1,142.0 129.9,195.0 129.9,277.0 60.6,317.0 -31.2,264.0" fill="#FFFFFF" opacity="0.001" class="hit"/>
+  <ellipse cx="31.2" cy="264.0" rx="60.0" ry="22.0" fill="#3B2358" opacity="0.16" filter="url(#soft)"/>
+  <polygon points="-24.2,264.0 34.6,298.0 34.6,258.0 -24.2,224.0" fill="#CCA273" stroke="#C39A6C" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="90.1,266.0 34.6,298.0 34.6,258.0 90.1,226.0" fill="#DBB486" stroke="#C39A6C" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="31.2,192.0 90.1,226.0 34.6,258.0 -24.2,224.0" fill="#EAC79E" stroke="#C39A6C" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="56.3,206.5 63.2,210.5 7.8,242.5 0.9,238.5" fill="#FCF2E2" opacity="1.00"/>
+  <polygon points="6.9,206.0 65.8,240.0 58.9,244.0 0.0,210.0" fill="#FCF2E2" opacity="1.00"/>
+  <polygon points="-17.3,258.0 12.1,275.0 12.1,255.0 -17.3,238.0" fill="#FFFDF8" stroke="#E4D0B8" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polyline points="-13.9,252.1 8.6,265.1" fill="none" stroke="#9C8A74" stroke-width="1.0" opacity="0.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="-13.9,247.1 3.4,257.1" fill="none" stroke="#9C8A74" stroke-width="1.0" opacity="0.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="21.7" cy="262.5" r="3.4" fill="#F5B9CE" opacity="1.00"/>
+  <circle cx="26.8" cy="265.5" r="3.4" fill="#F5B9CE" opacity="1.00"/>
+  <polygon points="18.6,260.8 29.9,267.2 24.2,272.0" fill="#F5B9CE" opacity="1.00"/>
+  <polygon points="-3.5,224.0 34.6,246.0 34.6,222.0 -3.5,200.0" fill="#D7B38D" stroke="#C9A179" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="71.0,225.0 34.6,246.0 34.6,222.0 71.0,201.0" fill="#E6C7A2" stroke="#C9A179" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="32.9,179.0 71.0,201.0 34.6,222.0 -3.5,200.0" fill="#F2D9BA" stroke="#C9A179" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="32.9,183.4 64.1,201.4 34.6,218.4 3.5,200.4" fill="#B98D63" opacity="1.00"/>
+  <circle cx="32.9" cy="188.5" r="2.4" fill="#F7E7CF" opacity="1.00"/>
+  <circle cx="36.4" cy="198.5" r="2.4" fill="#F7E7CF" opacity="1.00"/>
+  <circle cx="55.4" cy="199.5" r="2.4" fill="#F7E7CF" opacity="1.00"/>
+  <circle cx="20.8" cy="199.5" r="2.4" fill="#F7E7CF" opacity="1.00"/>
+  <circle cx="32.9" cy="208.5" r="2.4" fill="#F7E7CF" opacity="1.00"/>
+  <polygon points="-3.5,200.0 34.6,222.0 27.7,218.0 -10.4,196.0" fill="#EDCFAC" opacity="1.00"/>
+  <polygon points="71.0,201.0 34.6,222.0 41.6,218.0 77.9,197.0" fill="#E2BF98" opacity="1.00"/>
+  <polygon points="32.9,179.0 -3.5,200.0 -10.4,188.0 26.0,167.0" fill="#EACAA6" opacity="1.00"/>
+  <polygon points="58.9,288.0 81.4,301.0 81.4,277.0 58.9,264.0" fill="#DEB2B9" stroke="#D8A8AF" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="109.1,285.0 81.4,301.0 81.4,277.0 109.1,261.0" fill="#EDC5CA" stroke="#D8A8AF" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="86.6,248.0 109.1,261.0 81.4,277.0 58.9,264.0" fill="#F5DBDE" stroke="#D8A8AF" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.00"/>
+  <polygon points="94.4,252.5 101.3,256.5 73.6,272.5 66.7,268.5" fill="#FFF7EC" opacity="1.00"/>
+  <ellipse cx="99.6" cy="249.5" rx="6.0" ry="4.0" fill="#F5B9CE" opacity="1.00" transform="rotate(-18.0 99.6 249.5)"/>
+  <ellipse cx="104.8" cy="252.5" rx="6.0" ry="4.0" fill="#F5B9CE" opacity="1.00" transform="rotate(18.0 104.8 252.5)"/>
+  <polygon points="27.0,299.0 73.0,299.0 81.0,307.0 81.0,317.0 73.0,325.0 27.0,325.0 19.0,317.0 19.0,307.0" fill="#FFFFFF" stroke="#E2D5F6" stroke-width="1.2" opacity="0.96" class="tag"/>
+  <text x="50.0" y="312.5" font-size="11" font-weight="700" fill="#5B4580" text-anchor="middle" dominant-baseline="central" class="tag">📦 택배</text>
+  </g>
+  <ellipse cx="-77.9" cy="55.0" rx="24.0" ry="11.0" fill="#3B2358" opacity="0.14" filter="url(#soft)"/>
+  <polygon points="-98.7,54.4 -98.2,52.2 -97.0,50.1 -95.1,48.2 -92.7,46.5 -89.7,45.1 -86.4,44.0 -82.7,43.3 -78.9,43.0 -75.1,43.1 -71.3,43.6 -67.8,44.5 -64.6,45.8 -61.9,47.3 -59.8,49.2 -58.2,51.2 -57.3,53.3 -57.1,55.6 -57.1,29.6 -57.7,31.8 -58.9,33.9 -60.8,35.8 -63.2,37.5 -66.2,38.9 -69.5,40.0 -73.2,40.7 -77.0,41.0 -80.8,40.9 -84.6,40.4 -88.1,39.5 -91.2,38.2 -94.0,36.7 -96.1,34.8 -97.7,32.8 -98.6,30.7 -98.7,28.4" fill="#C98F72" opacity="1.00"/>
+  <polygon points="-63.2,37.5 -66.2,38.9 -69.5,40.0 -73.2,40.7 -77.0,41.0 -80.8,40.9 -84.6,40.4 -88.1,39.5 -91.2,38.2 -94.0,36.7 -96.1,34.8 -97.7,32.8 -98.6,30.7 -98.7,28.4 -98.2,26.2 -97.0,24.1 -95.1,22.2 -92.7,20.5 -89.7,19.1 -86.4,18.0 -82.7,17.3 -78.9,17.0 -75.1,17.1 -71.3,17.6 -67.8,18.5 -64.6,19.8 -61.9,21.3 -59.8,23.2 -58.2,25.2 -57.3,27.3 -57.1,29.6 -57.7,31.8 -58.9,33.9 -60.8,35.8" fill="#DBAA8C" opacity="1.00"/>
+  <ellipse cx="-77.9" cy="29.0" rx="17.0" ry="7.0" fill="#B9836A" opacity="1.00"/>
+  <ellipse cx="-77.9" cy="29.0" rx="13.0" ry="5.2" fill="#8A5C4A" opacity="1.00"/>
+  <polyline points="-77.9,32.0 -98.1,-9.9" fill="none" stroke="#6BA888" stroke-width="1.5" opacity="0.90" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="-105.9" cy="-25.0" rx="11.0" ry="25.0" fill="#6BA888" opacity="1.00" transform="rotate(-38.0 -105.9 -25.0)"/>
+  <polyline points="-77.9,32.0 -82.3,-22.8" fill="none" stroke="#6BA888" stroke-width="1.5" opacity="0.90" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="-83.9" cy="-43.0" rx="10.0" ry="27.0" fill="#93C9AB" opacity="1.00" transform="rotate(-8.0 -83.9 -43.0)"/>
+  <polyline points="-77.9,32.0 -66.4,-14.2" fill="none" stroke="#6BA888" stroke-width="1.5" opacity="0.90" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="-61.9" cy="-31.0" rx="11.0" ry="25.0" fill="#6BA888" opacity="1.00" transform="rotate(24.0 -61.9 -31.0)"/>
+  <polyline points="-77.9,32.0 -108.2,10.3" fill="none" stroke="#6BA888" stroke-width="1.5" opacity="0.90" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="-119.9" cy="3.0" rx="9.0" ry="21.0" fill="#C4E4D2" opacity="1.00" transform="rotate(-62.0 -119.9 3.0)"/>
+  <polyline points="-77.9,32.0 -56.3,6.0" fill="none" stroke="#6BA888" stroke-width="1.5" opacity="0.90" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="-47.9" cy="-3.0" rx="9.0" ry="21.0" fill="#93C9AB" opacity="1.00" transform="rotate(58.0 -47.9 -3.0)"/>
+  <polyline points="-77.9,32.0 -79.4,-1.2" fill="none" stroke="#6BA888" stroke-width="1.5" opacity="0.90" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="-79.9" cy="-13.0" rx="9.0" ry="21.0" fill="#C4E4D2" opacity="1.00" transform="rotate(2.0 -79.9 -13.0)"/>
+  <polyline points="-77.9,32.0 -92.3,10.3" fill="none" stroke="#6BA888" stroke-width="1.5" opacity="0.90" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="-97.9" cy="3.0" rx="8.0" ry="17.0" fill="#93C9AB" opacity="1.00" transform="rotate(-26.0 -97.9 3.0)"/>
+  <polyline points="-77.9,32.0 -62.1,18.9" fill="none" stroke="#6BA888" stroke-width="1.5" opacity="0.90" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="-55.9" cy="15.0" rx="8.0" ry="17.0" fill="#C4E4D2" opacity="1.00" transform="rotate(44.0 -55.9 15.0)"/>
+  <polyline points="-105.9,-13.0 -87.9,-27.0" fill="none" stroke="#FFFFFF" stroke-width="0.9" opacity="0.22" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="-46.5" cy="238.0" rx="24.0" ry="11.0" fill="#3B2358" opacity="0.13" filter="url(#soft)"/>
+  <ellipse cx="-48.5" cy="234.0" rx="21.0" ry="11.0" fill="#F2DCBF" opacity="1.00"/>
+  <ellipse cx="-45.5" cy="237.0" rx="16.0" ry="6.0" fill="#EAD2B2" opacity="1.00"/>
+  <ellipse cx="-62.5" cy="226.0" rx="9.5" ry="8.5" fill="#F5E1C6" opacity="1.00"/>
+  <polygon points="-252.4,75.3 -242.1,72.3 -242.9,78.8" fill="#F5E1C6" opacity="1.00"/>
+  <polygon points="-242.9,78.8 -231.7,78.3 -238.6,84.3" fill="#F5E1C6" opacity="1.00"/>
+  <polygon points="-248.5,74.5 -243.4,73.0 -243.8,77.3" fill="#F5B9CE" opacity="1.00"/>
+  <polyline points="-67.5,226.0 -64.0,226.0" fill="none" stroke="#8A6B57" stroke-width="1.0" opacity="0.90" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="-60.0,226.0 -56.5,226.0" fill="none" stroke="#8A6B57" stroke-width="1.0" opacity="0.90" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="-62.0" cy="229.5" r="1.2" fill="#E28FAC" opacity="1.00"/>
+  <polyline points="-31.5,236.0 -22.5,232.0 -23.5,225.0" fill="none" stroke="#E2C6A4" stroke-width="3.0" opacity="1.00" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="-50.5,226.0 -50.5,231.0" fill="none" stroke="#E2C6A4" stroke-width="2.2" opacity="0.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="-40.5,227.0 -40.5,232.0" fill="none" stroke="#E2C6A4" stroke-width="2.2" opacity="0.50" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="-60.5" cy="233.0" r="1.6" fill="#E28FAC" opacity="1.00"/>
+  <polyline points="-64.5,235.5 -54.5,236.5" fill="none" stroke="#E28FAC" stroke-width="1.4" opacity="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="-47.5,232.0 -43.5,231.0" fill="none" stroke="#DFC9B2" stroke-width="1.5" opacity="0.70" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="-158.0" cy="240.0" rx="9.0" ry="4.6" fill="#FFF7EC" stroke="#F3E4D2" stroke-width="0.8" opacity="1.00" transform="rotate(-22.0 -158.0 240.0)"/>
+  <ellipse cx="-158.0" cy="238.6" rx="5.8" ry="2.2" fill="#FCE0EA" opacity="1.00" transform="rotate(-22.0 -158.0 238.6)"/>
+  <ellipse cx="-145.0" cy="252.0" rx="9.0" ry="4.6" fill="#FFF7EC" stroke="#F3E4D2" stroke-width="0.8" opacity="1.00" transform="rotate(-8.0 -145.0 252.0)"/>
+  <ellipse cx="-145.0" cy="250.6" rx="5.8" ry="2.2" fill="#FCE0EA" opacity="1.00" transform="rotate(-8.0 -145.0 250.6)"/>
+  <polygon points="-189.7,205.5 -168.9,217.5 -168.9,214.3 -189.7,202.3" fill="#E28FAC" opacity="1.00"/>
+  <polygon points="-155.9,210.0 -168.9,217.5 -168.9,214.3 -155.9,206.8" fill="#F5B9CE" opacity="1.00"/>
+  <polygon points="-176.7,194.8 -155.9,206.8 -168.9,214.3 -189.7,202.3" fill="#FCE0EA" opacity="1.00"/>
+  <polygon points="-187.9,203.3 -170.6,213.3 -170.6,210.3 -187.9,200.3" fill="#6BA888" opacity="1.00"/>
+  <polygon points="-159.3,206.8 -170.6,213.3 -170.6,210.3 -159.3,203.8" fill="#93C9AB" opacity="1.00"/>
+  <polygon points="-176.7,193.8 -159.3,203.8 -170.6,210.3 -187.9,200.3" fill="#C4E4D2" opacity="1.00"/>
+  <ellipse cx="-52.0" cy="89.3" rx="120.0" ry="60.0" fill="#FFF2D8" opacity="0.50" filter="url(#soft)"/>
+  <polyline points="8.7,-173.0 33.2,-156.8 57.7,-140.7 82.3,-124.8 106.8,-109.4 131.3,-94.4 155.9,-80.0 180.4,-66.1 205.0,-52.7 229.5,-39.8 254.0,-27.3 278.6,-15.1 303.1,-3.0" fill="none" stroke="#E4C98F" stroke-width="1.0" opacity="0.70" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="20.9" cy="-160.9" r="4.8" fill="#FFE3AC" opacity="0.28"/>
+  <circle cx="20.9" cy="-160.9" r="1.9" fill="#FFEFC8" opacity="1.00"/>
+  <circle cx="45.5" cy="-144.7" r="4.8" fill="#FFE3AC" opacity="0.28"/>
+  <circle cx="45.5" cy="-144.7" r="1.9" fill="#FFEFC8" opacity="1.00"/>
+  <circle cx="70.0" cy="-128.7" r="4.8" fill="#FFE3AC" opacity="0.28"/>
+  <circle cx="70.0" cy="-128.7" r="1.9" fill="#FFEFC8" opacity="1.00"/>
+  <circle cx="94.5" cy="-113.1" r="4.8" fill="#FFE3AC" opacity="0.28"/>
+  <circle cx="94.5" cy="-113.1" r="1.9" fill="#FFEFC8" opacity="1.00"/>
+  <circle cx="119.1" cy="-97.9" r="4.8" fill="#FFE3AC" opacity="0.28"/>
+  <circle cx="119.1" cy="-97.9" r="1.9" fill="#FFEFC8" opacity="1.00"/>
+  <circle cx="143.6" cy="-83.2" r="4.8" fill="#FFE3AC" opacity="0.28"/>
+  <circle cx="143.6" cy="-83.2" r="1.9" fill="#FFEFC8" opacity="1.00"/>
+  <circle cx="168.2" cy="-69.0" r="4.8" fill="#FFE3AC" opacity="0.28"/>
+  <circle cx="168.2" cy="-69.0" r="1.9" fill="#FFEFC8" opacity="1.00"/>
+  <circle cx="192.7" cy="-55.4" r="4.8" fill="#FFE3AC" opacity="0.28"/>
+  <circle cx="192.7" cy="-55.4" r="1.9" fill="#FFEFC8" opacity="1.00"/>
+  <circle cx="217.2" cy="-42.2" r="4.8" fill="#FFE3AC" opacity="0.28"/>
+  <circle cx="217.2" cy="-42.2" r="1.9" fill="#FFEFC8" opacity="1.00"/>
+  <circle cx="241.8" cy="-29.5" r="4.8" fill="#FFE3AC" opacity="0.28"/>
+  <circle cx="241.8" cy="-29.5" r="1.9" fill="#FFEFC8" opacity="1.00"/>
+  <circle cx="266.3" cy="-17.2" r="4.8" fill="#FFE3AC" opacity="0.28"/>
+  <circle cx="266.3" cy="-17.2" r="1.9" fill="#FFEFC8" opacity="1.00"/>
+  <circle cx="290.8" cy="-5.0" r="4.8" fill="#FFE3AC" opacity="0.28"/>
+  <circle cx="290.8" cy="-5.0" r="1.9" fill="#FFEFC8" opacity="1.00"/>
+  <polyline points="-8.7,-173.0 -31.8,-157.6 -54.8,-142.3 -77.9,-127.3 -101.0,-112.7 -124.1,-98.6 -147.2,-85.0 -170.3,-71.9 -193.4,-59.4 -216.5,-47.3 -239.6,-35.7 -262.7,-24.3 -285.8,-13.0" fill="none" stroke="#E4C98F" stroke-width="1.0" opacity="0.70" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="-20.2" cy="-161.3" r="4.8" fill="#FFE3AC" opacity="0.28"/>
+  <circle cx="-20.2" cy="-161.3" r="1.9" fill="#FFEFC8" opacity="1.00"/>
+  <circle cx="-43.3" cy="-145.9" r="4.8" fill="#FFE3AC" opacity="0.28"/>
+  <circle cx="-43.3" cy="-145.9" r="1.9" fill="#FFEFC8" opacity="1.00"/>
+  <circle cx="-66.4" cy="-130.8" r="4.8" fill="#FFE3AC" opacity="0.28"/>
+  <circle cx="-66.4" cy="-130.8" r="1.9" fill="#FFEFC8" opacity="1.00"/>
+  <circle cx="-89.5" cy="-116.0" r="4.8" fill="#FFE3AC" opacity="0.28"/>
+  <circle cx="-89.5" cy="-116.0" r="1.9" fill="#FFEFC8" opacity="1.00"/>
+  <circle cx="-112.6" cy="-101.6" r="4.8" fill="#FFE3AC" opacity="0.28"/>
+  <circle cx="-112.6" cy="-101.6" r="1.9" fill="#FFEFC8" opacity="1.00"/>
+  <circle cx="-135.7" cy="-87.7" r="4.8" fill="#FFE3AC" opacity="0.28"/>
+  <circle cx="-135.7" cy="-87.7" r="1.9" fill="#FFEFC8" opacity="1.00"/>
+  <circle cx="-158.8" cy="-74.4" r="4.8" fill="#FFE3AC" opacity="0.28"/>
+  <circle cx="-158.8" cy="-74.4" r="1.9" fill="#FFEFC8" opacity="1.00"/>
+  <circle cx="-181.9" cy="-61.6" r="4.8" fill="#FFE3AC" opacity="0.28"/>
+  <circle cx="-181.9" cy="-61.6" r="1.9" fill="#FFEFC8" opacity="1.00"/>
+  <circle cx="-205.0" cy="-49.3" r="4.8" fill="#FFE3AC" opacity="0.28"/>
+  <circle cx="-205.0" cy="-49.3" r="1.9" fill="#FFEFC8" opacity="1.00"/>
+  <circle cx="-228.1" cy="-37.5" r="4.8" fill="#FFE3AC" opacity="0.28"/>
+  <circle cx="-228.1" cy="-37.5" r="1.9" fill="#FFEFC8" opacity="1.00"/>
+  <circle cx="-251.1" cy="-25.9" r="4.8" fill="#FFE3AC" opacity="0.28"/>
+  <circle cx="-251.1" cy="-25.9" r="1.9" fill="#FFEFC8" opacity="1.00"/>
+  <circle cx="-274.2" cy="-14.6" r="4.8" fill="#FFE3AC" opacity="0.28"/>
+  <circle cx="-274.2" cy="-14.6" r="1.9" fill="#FFEFC8" opacity="1.00"/>
+      </svg>
+      <div class="roomhint">방 안의 가구를 눌러도 돼요</div>
+    </div>
+
+    <div class="legend" id="legend" aria-label="영역 바로가기"></div>
+  </section>
+
+  <section class="metrics" id="metrics" aria-label="요약"></section>
+
+  <div class="banner" id="installBanner" hidden>
+    <div class="txt"><b>홈 화면에 추가</b><br>앱처럼 전체 화면으로 열려요</div>
+    <button class="go" id="bannerGo">방법 보기</button>
+    <button class="x" id="bannerClose" aria-label="안내 닫기">✕</button>
+  </div>
+
+  <section class="controls" id="controls">
+    <div class="searchbox" id="searchbox">
+      <span class="si" aria-hidden="true">🔍</span>
+      <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off"
+             placeholder="검색: 장학금, 설문, 샴푸, 택배…" aria-label="항목 검색">
+      <button class="clear" id="clearQ" aria-label="검색어 지우기">✕</button>
+    </div>
+    <div class="status" id="statusChips" role="group" aria-label="상태 필터"></div>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="영역"></nav>
+  </section>
+
+  <div class="listhead">
+    <h2 id="listTitle">전체</h2>
+    <span id="listCount"></span>
+  </div>
+  <section class="list" id="list" aria-live="polite"></section>
+
+  <footer class="foot">
+    <div class="row">
+      <span>마지막 갱신 <b id="footUpdated">–</b></span>
+      <span id="sourceNote">data.json</span>
+    </div>
+    <div class="row" id="footAttr" style="margin-top:6px"></div>
+    <p style="margin:8px 0 0">매일 아침 브리핑 때 이 화면의 숫자와 목록을 새로 채워요.<span class="dot">·</span>홈 화면에 추가하면 앱처럼 열려요.</p>
+  </footer>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="x" id="modalX" aria-label="닫기">✕</button>
+    <h2 id="modalTitle">📱 홈 화면에 추가하기</h2>
+    <p class="sub">아이폰은 <b>Safari</b>로 열어야 추가 메뉴가 보여요.</p>
+    <ol class="steps">
+      <li><span class="n">1</span><span>Safari에서 이 페이지를 열어요.<br><span style="color:var(--muted);font-size:12px">카톡·인스타 안에서 열었다면 오른쪽 위 <b>⋯</b> → <b>Safari로 열기</b></span></span></li>
+      <li><span class="n">2</span><span>화면 아래(또는 위)의 <span class="share">공유 <b>⬆</b></span> 버튼을 눌러요.</span></li>
+      <li><span class="n">3</span><span>목록을 내려 <b>홈 화면에 추가</b>를 골라요.</span></li>
+      <li><span class="n">4</span><span>이름이 <b>은쵸 보드</b>인지 확인하고 <b>추가</b>를 눌러요.</span></li>
+    </ol>
+    <p class="tip">안드로이드는 Chrome 오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b>예요.<br>추가하면 주소창 없이 전체 화면으로 열려요.</p>
+    <button class="primary" id="modalOk">알겠어요</button>
+    <button class="ghost" id="modalCopy">링크 복사하기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="fallback-data">
+{
+  "schemaVersion": 1,
+  "owner": "신은총",
+  "appName": "은쵸 보드",
+  "updatedAt": "2026-12-02T14:40:55+09:00",
+  "updatedLabel": "12월 2일 (수) 오후 2시 40분",
+  "nextUpdateLabel": "내일 아침 브리핑에 맞춰 다시 채워질 거예요",
+  "weather": {
+    "place": "부산진구",
+    "nowC": 19,
+    "highC": 19,
+    "lowC": 8,
+    "condition": "흐림",
+    "note": "밤부터 비 · 밤 강수 80%",
+    "air": "미세먼지 PM2.5 45㎍/㎥ 나쁨",
+    "attributionHtml": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)",
+    "airAttributionHtml": "[AirKorea · 한국환경공단](https://www.airkorea.co.kr/)"
+  },
+  "summary": [
+    {
+      "id": "due",
+      "label": "이번 주 마감",
+      "value": "auto",
+      "auto": "due7",
+      "unit": "건",
+      "sub": "가장 급한 건 12/3 17:00 취업지원센터 근로"
+    },
+    {
+      "id": "survey",
+      "label": "기프티콘 설문",
+      "value": "15",
+      "unit": "건 응모",
+      "sub": "다음 발표 12/9 · 대기 1건"
+    },
+    {
+      "id": "point",
+      "label": "네이버페이",
+      "value": "1,733",
+      "unit": "원",
+      "sub": "12월 +329원"
+    },
+    {
+      "id": "parcel",
+      "label": "배송 중",
+      "value": "0",
+      "unit": "건",
+      "sub": "쿠팡·지그재그·11번가 연결 대기"
+    }
+  ],
+  "categories": [
+    {
+      "id": "desk",
+      "icon": "💻",
+      "name": "장학·근로",
+      "short": "장학",
+      "color": "#8E74C9",
+      "blurb": "장학금·국가근로·청년 지원",
+      "object": "책상"
+    },
+    {
+      "id": "gift",
+      "icon": "🎁",
+      "name": "기프티콘 설문",
+      "short": "설문",
+      "color": "#D0748F",
+      "blurb": "공공기관 설문 응모",
+      "object": "선물상자"
+    },
+    {
+      "id": "coin",
+      "icon": "💰",
+      "name": "네이버페이",
+      "short": "포인트",
+      "color": "#C08A2E",
+      "blurb": "매일 오전 10시 적립",
+      "object": "돼지저금통"
+    },
+    {
+      "id": "beauty",
+      "icon": "💄",
+      "name": "뷰티 샘플",
+      "short": "뷰티",
+      "color": "#C4749A",
+      "blurb": "무료샘플·체험단",
+      "object": "화장대"
+    },
+    {
+      "id": "parcel",
+      "icon": "📦",
+      "name": "택배·쇼핑",
+      "short": "택배",
+      "color": "#9A7B5A",
+      "blurb": "배송·리뷰·카드",
+      "object": "택배 상자"
+    },
+    {
+      "id": "window",
+      "icon": "🌿",
+      "name": "관심사",
+      "short": "관심사",
+      "color": "#5E9C7C",
+      "blurb": "부업·클립·방학 계획",
+      "object": "창문"
+    }
+  ],
+  "items": [
+    {
+      "id": "dit-work-career",
+      "cat": "desk",
+      "status": "progress",
+      "title": "동계방학 취업지원센터 국가근로",
+      "meta": "방문접수 · 1명 · 진리관 1층 051-860-3075",
+      "deadline": "2026-12-03T17:00:00+09:00",
+      "deadlineLabel": "12/3(목) 17:00",
+      "note": "2026-2학기 국가근로 신청자 중 소득 9분위 이내·직전학기 백분위 70점 이상. 근로는 12/22부터, 결과는 12/4 이후 개별 통보.",
+      "url": "https://www.dit.ac.kr/kr/index.php?pCode=scholarship&mode=view&idx=17936",
+      "tags": [
+        "근로",
+        "교내",
+        "마감임박"
+      ]
+    },
+    {
+      "id": "dit-work-library",
+      "cat": "desk",
+      "status": "progress",
+      "title": "동계방학 도서관 국가근로",
+      "meta": "12/1~12/7 09:00~17:00 방문 · 1명",
+      "deadline": "2026-12-07T17:00:00+09:00",
+      "deadlineLabel": "12/7(월) 17:00",
+      "note": "정보관 3층 도서관 아레테홀 051-860-3063. 성적 70점 이상·소득 0~9구간, 근로는 12/22~2027-02-28.",
+      "url": "https://www.dit.ac.kr/kr/index.php?pCode=scholarship&mode=view&idx=17943",
+      "tags": [
+        "근로",
+        "교내"
+      ]
+    },
+    {
+      "id": "natl-scholarship-2027",
+      "cat": "desk",
+      "status": "progress",
+      "title": "2027-1학기 국가장학금 1차",
+      "meta": "11/24~1/7 18:00 · 가구원 동의도 같은 날까지",
+      "deadline": "2027-01-07T18:00:00+09:00",
+      "deadlineLabel": "1/7(목) 18:00",
+      "note": "재학생은 1차 신청이 원칙이야. 소득분위가 나와야 교내 후지급·우선감면 장학금도 받을 수 있어.",
+      "url": "https://www.dit.ac.kr/kr/index.php?pCode=scholarship&mode=view&idx=17926",
+      "tags": [
+        "국가장학금",
+        "필수"
+      ]
+    },
+    {
+      "id": "natl-work-2027",
+      "cat": "desk",
+      "status": "progress",
+      "title": "2027-1학기 국가근로장학금 1차",
+      "meta": "11/24~1/7 18:00 · 서류·가구원 동의 ~1/14",
+      "deadline": "2027-01-07T18:00:00+09:00",
+      "deadlineLabel": "1/7(목) 18:00",
+      "note": "서류와 가구원 동의는 2027-01-14 18:00까지. 방학 근로를 이어가려면 같이 신청해야 해.",
+      "url": "https://www.dit.ac.kr/kr/index.php?pCode=scholarship&mode=view&idx=17918",
+      "tags": [
+        "국가근로"
+      ]
+    },
+    {
+      "id": "culture-pass",
+      "cat": "desk",
+      "status": "waiting",
+      "title": "청년 문화예술패스 (경남 2회차)",
+      "meta": "비수도권 20만 원 · 결제 12/31까지",
+      "deadline": "2026-12-10T23:59:00+09:00",
+      "deadlineLabel": "12/10(목)",
+      "note": "통영 주민등록 기준으로 신청해. 사이트 회원가입+본인인증이 남아 있어(네이버 간편로그인은 '등록된 계정 없음') 내가 끝낼 수 없는 단계야.",
+      "url": "https://youthculturepass.or.kr/",
+      "tags": [
+        "청년지원",
+        "본인인증 필요"
+      ]
+    },
+    {
+      "id": "food-voucher",
+      "cat": "desk",
+      "status": "waiting",
+      "title": "농식품 바우처",
+      "meta": "생계급여 수급 청년 가구 · 12/11 마감",
+      "deadline": "2026-12-11T23:59:00+09:00",
+      "deadlineLabel": "12/11(금)",
+      "note": "수급 가구인지 확인이 필요해. 맞다면 평일 09:00~18:00 ARS 1551-0857 또는 주민센터 방문.",
+      "url": "https://www.foodvoucher.go.kr/",
+      "tags": [
+        "청년지원",
+        "확인 필요"
+      ]
+    },
+    {
+      "id": "dit-outside-work",
+      "cat": "desk",
+      "status": "waiting",
+      "title": "동계방학 교외근로 1차 (51개 기관)",
+      "meta": "신청기간이 공지에 없음 · 학교에 문의",
+      "deadline": null,
+      "deadlineLabel": "기간 미확인",
+      "note": "첨부 현황표에 부산 관공서·병원·복지센터 등 51곳이 있어. 근로기간은 기관별 1월 또는 2월.",
+      "url": "https://www.dit.ac.kr/kr/index.php?pCode=scholarship&mode=view&idx=17939",
+      "tags": [
+        "근로",
+        "교외"
+      ]
+    },
+    {
+      "id": "kosaf-startup-dorm",
+      "cat": "desk",
+      "status": "progress",
+      "title": "한국장학재단 창업기숙사",
+      "meta": "12/22 18:00 마감",
+      "deadline": "2026-12-22T18:00:00+09:00",
+      "deadlineLabel": "12/22(화) 18:00",
+      "note": "창업에 관심 있으면 신청해 볼 만해. 세부 자격은 재단 공고에서 확인해야 해.",
+      "url": null,
+      "tags": [
+        "장학금"
+      ]
+    },
+    {
+      "id": "emons-scholarship",
+      "cat": "desk",
+      "status": "waiting",
+      "title": "에몬스 제19기 장학금",
+      "meta": "12/14 오픈 · 생활비 500만 원",
+      "deadline": null,
+      "deadlineLabel": "12/14(월) 오픈",
+      "note": "최소 1학기 이상 이수한 2027-1학기 재학 예정자가 대상이야. 1학년인 네가 해당하는지 확인이 필요해.",
+      "url": null,
+      "tags": [
+        "장학금",
+        "확인 필요"
+      ]
+    },
+    {
+      "id": "kosaf-talent-camp",
+      "cat": "desk",
+      "status": "progress",
+      "title": "대학생 재능봉사 캠프",
+      "meta": "활동지원금 45.3만 원 · 12/31까지",
+      "deadline": "2026-12-31T23:59:00+09:00",
+      "deadlineLabel": "12/31(목)",
+      "note": "방학 중 재능봉사로 지원금을 받는 프로그램이야. 12/31까지 신청.",
+      "url": null,
+      "tags": [
+        "봉사",
+        "지원금"
+      ]
+    },
+    {
+      "id": "mentoring-scholarship",
+      "cat": "desk",
+      "status": "progress",
+      "title": "대학생 청소년교육지원·멘토링 장학금",
+      "meta": "2027-02-28까지",
+      "deadline": "2027-02-28T23:59:00+09:00",
+      "deadlineLabel": "2027-02-28",
+      "note": "청소년교육지원·다문화·탈북 멘토링 장학금. 시간 날 때 멘토링으로 장학금을 받는 방식이야.",
+      "url": null,
+      "tags": [
+        "장학금",
+        "멘토링"
+      ]
+    },
+    {
+      "id": "cert-fee",
+      "cat": "desk",
+      "status": "progress",
+      "title": "국가기술자격 응시료 50% 감면",
+      "meta": "연 3회 · 상시",
+      "deadline": null,
+      "deadlineLabel": "상시",
+      "note": "물리치료 관련 자격증을 준비할 때 응시료를 반값으로 낼 수 있어.",
+      "url": null,
+      "tags": [
+        "자격증",
+        "상시"
+      ]
+    },
+    {
+      "id": "naeil-baeum",
+      "cat": "desk",
+      "status": "progress",
+      "title": "국민내일배움카드",
+      "meta": "훈련비 300만~500만 원 · 상시",
+      "deadline": null,
+      "deadlineLabel": "상시",
+      "note": "학점은행·자격 과정에 쓸 수 있어. 발급은 HRD-Net에서.",
+      "url": null,
+      "tags": [
+        "훈련",
+        "상시"
+      ]
+    },
+    {
+      "id": "tongyeong-scholarship",
+      "cat": "desk",
+      "status": "done",
+      "title": "통영시 저소득 대학생 장학금",
+      "meta": "11/23 마감",
+      "deadline": "2026-11-23T23:59:00+09:00",
+      "deadlineLabel": "11/23 마감",
+      "note": "이번 학기는 이미 마감됐어. 다음 공고가 나오면 알려줄게.",
+      "url": null,
+      "tags": [
+        "지자체"
+      ]
+    },
+    {
+      "id": "eitc",
+      "cat": "desk",
+      "status": "done",
+      "title": "근로장려금 기한 후 신청",
+      "meta": "12/1 마감",
+      "deadline": "2026-12-01T23:59:00+09:00",
+      "deadlineLabel": "12/1 마감",
+      "note": "2025년 알바 소득이 있었으면 대상이었어. 내년 신청 때 다시 챙기자.",
+      "url": null,
+      "tags": [
+        "지원금"
+      ]
+    },
+    {
+      "id": "sv-women",
+      "cat": "gift",
+      "status": "done",
+      "title": "한국여성인권진흥원",
+      "meta": "여성폭력방지 정책 홍보 인지도 조사",
+      "prize": "음료 교환권 50명",
+      "deadline": "2026-12-01T23:59:00+09:00",
+      "deadlineLabel": "12/1 마감 · 발표 12/2",
+      "note": "응모 완료. 휴대폰 번호까지 제출했어.",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSehYxsXvPt4TRQMThOq_ywiWJ6oC1EaELBfhL8usjs1BL17Ug/viewform",
+      "tags": [
+        "응모완료"
+      ]
+    },
+    {
+      "id": "sv-busan",
+      "cat": "gift",
+      "status": "done",
+      "title": "부산광역시 시민열린마루",
+      "meta": "홈페이지 이용 불편·개선 건의 이벤트",
+      "prize": "동백전 정책지원금 2만 원 · 20명",
+      "deadline": "2026-12-04T23:59:00+09:00",
+      "deadlineLabel": "12/4 마감",
+      "note": "응모 완료. 부산 사는 학생이라 개선 의견을 실제로 쓸 수 있었어.",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSeO4PTjpcqGa30n44hELRmYbi2cw2m9y-cMpUDLK-H_0dGIkQ/viewform",
+      "tags": [
+        "응모완료"
+      ]
+    },
+    {
+      "id": "sv-mois",
+      "cat": "gift",
+      "status": "done",
+      "title": "행정안전부",
+      "meta": "2026년 대표 홈페이지 이용자 만족도 조사",
+      "prize": "모바일 커피 교환권 1만 원 · 200명",
+      "deadline": "2026-12-06T23:59:00+09:00",
+      "deadlineLabel": "12/6 마감",
+      "note": "응모 완료.",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSd4LMJm1UhaoGEOT1J1NcxtWZKHQwBj0FHIHZljujNxkJgoVQ/viewform",
+      "tags": [
+        "응모완료"
+      ]
+    },
+    {
+      "id": "sv-goodprice",
+      "cat": "gift",
+      "status": "done",
+      "title": "행정안전부 착한가격업소",
+      "meta": "착한가격업소·홈페이지 이용자 만족도 설문",
+      "prize": "1만 원 상당 외 · 103명",
+      "deadline": "2026-12-16T23:59:00+09:00",
+      "deadlineLabel": "12/16 마감",
+      "note": "응모 완료.",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSc99EdUa6fRDl_CaspD-U_s2aanCI6pKRCewkIMXSikVtxFAQ/viewform",
+      "tags": [
+        "응모완료"
+      ]
+    },
+    {
+      "id": "sv-drought",
+      "cat": "gift",
+      "status": "done",
+      "title": "국가가뭄정보포털",
+      "meta": "2026년 서비스 만족도 조사",
+      "prize": "갤럭시 버즈4 프로·에어팟5·스타벅스 1만 원 · 103명",
+      "deadline": "2026-12-09T23:59:00+09:00",
+      "deadlineLabel": "12/9 마감",
+      "note": "응모 완료. 경품이 큰 편이라 기대해 볼 만해.",
+      "url": "https://www.drought.go.kr/menu/surv/satisfactionSurv.do",
+      "tags": [
+        "응모완료"
+      ]
+    },
+    {
+      "id": "sv-ggtour",
+      "cat": "gift",
+      "status": "done",
+      "title": "경기관광공사",
+      "meta": "경기관광 플랫폼 이용 만족도 조사",
+      "prize": "여기어때 5만 원 50명 · 컴포즈커피 500명",
+      "deadline": "2026-12-06T23:59:00+09:00",
+      "deadlineLabel": "12/6 마감 · 발표 12/9 12:00",
+      "note": "응모 완료. 발표가 12/9라 다음 주에 확인하자.",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSchyNmm3unFSa-UKpqI-FUVRIRX0MtBX9K7m7SU8JcWxctVFw/viewform",
+      "tags": [
+        "응모완료",
+        "발표대기"
+      ]
+    },
+    {
+      "id": "sv-css",
+      "cat": "gift",
+      "status": "done",
+      "title": "중앙사회서비스원",
+      "meta": "2026년 대표 홈페이지 이용자 만족도 조사",
+      "prize": "메가커피 아이스 아메리카노 · 100명",
+      "deadline": "2026-12-04T18:00:00+09:00",
+      "deadlineLabel": "12/4 18:00 마감",
+      "note": "응모 완료.",
+      "url": "https://form.naver.com/response/437vkgwWY3G",
+      "tags": [
+        "응모완료"
+      ]
+    },
+    {
+      "id": "sv-kdca",
+      "cat": "gift",
+      "status": "done",
+      "title": "질병관리청 국가건강정보포털",
+      "meta": "일상 속 건강 궁금증, 톡 터놓고 이야기해 주세요",
+      "prize": "모바일 커피 쿠폰 2만 원 · 50명",
+      "deadline": "2026-12-09T18:00:00+09:00",
+      "deadlineLabel": "12/9 18:00 마감 · 발표 12/16",
+      "note": "응모 완료. 물리치료학과 1학년 진로(허리·목 통증, 운동치료)에 맞춰 답했어.",
+      "url": "https://form.naver.com/response/A9ez79gXKd2",
+      "tags": [
+        "응모완료",
+        "발표대기"
+      ]
+    },
+    {
+      "id": "sv-gwcf",
+      "cat": "gift",
+      "status": "done",
+      "title": "강원문화재단",
+      "meta": "2026 고객만족도 조사(외부)",
+      "prize": "커피 쿠폰 · 100명",
+      "deadline": "2026-12-08T23:59:00+09:00",
+      "deadlineLabel": "12/8 마감",
+      "note": "응모 완료. 성별 문항은 폼이 허용한 '밝히고 싶지 않음'으로 냈어.",
+      "url": "https://forms.gle/YoSjWPHdbXJTMw3k6",
+      "tags": [
+        "응모완료"
+      ]
+    },
+    {
+      "id": "sv-nckm",
+      "cat": "gift",
+      "status": "done",
+      "title": "한국한의약진흥원 NCKM",
+      "meta": "2026년 국가한의임상정보포털 만족도 조사",
+      "prize": "디지털온누리상품권 5,000원 · 100명",
+      "deadline": "2026-12-02T23:59:00+09:00",
+      "deadlineLabel": "12/2 마감",
+      "note": "응모 완료. 오늘 마감이라 성별 확인 후 바로 넣었어.",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSd_fgtsrYBugFx_6LCUPbJC8DE3i-WX2bbDijKh8LiPGMl2Yg/viewform",
+      "tags": [
+        "응모완료"
+      ]
+    },
+    {
+      "id": "sv-gangneung",
+      "cat": "gift",
+      "status": "done",
+      "title": "강릉시",
+      "meta": "대표홈페이지 만족도 조사",
+      "prize": "모바일 커피 1만 원 · 30명",
+      "deadline": "2026-12-04T23:59:00+09:00",
+      "deadlineLabel": "12/4 마감",
+      "note": "응모 완료.",
+      "url": "https://www.gn.go.kr/www/addQestnarRspnsWebView.do?key=3067&qestnarGroupNo=162&qestnarNo=1025",
+      "tags": [
+        "응모완료"
+      ]
+    },
+    {
+      "id": "sv-gwangjin",
+      "cat": "gift",
+      "status": "done",
+      "title": "광진구시설관리공단",
+      "meta": "2026년 뉴미디어 만족도 조사",
+      "prize": "스타벅스 커피 5,000원 · 50명",
+      "deadline": "2026-12-05T23:59:00+09:00",
+      "deadlineLabel": "12/5 마감",
+      "note": "응모 완료.",
+      "url": "https://form.naver.com/response/LdacHg2nAVq",
+      "tags": [
+        "응모완료"
+      ]
+    },
+    {
+      "id": "sv-bucheon",
+      "cat": "gift",
+      "status": "done",
+      "title": "부천시",
+      "meta": "2026년 시정홍보 인지도 설문 조사",
+      "prize": "메가MGC커피 세트 · 30명",
+      "deadline": "2026-12-06T23:59:00+09:00",
+      "deadlineLabel": "12/6 마감",
+      "note": "응모 완료.",
+      "url": "https://form.naver.com/response/5FBR9fHJY0E",
+      "tags": [
+        "응모완료"
+      ]
+    },
+    {
+      "id": "sv-gac",
+      "cat": "gift",
+      "status": "done",
+      "title": "경기아트센터",
+      "meta": "2026년도 SNS 채널 이용자 만족도 조사",
+      "prize": "메가커피 195명 · 굽네치킨 5명",
+      "deadline": "2026-12-09T23:59:00+09:00",
+      "deadlineLabel": "12/9 마감",
+      "note": "응모 완료. 당첨 인원이 많아 경쟁이 낮은 편이야.",
+      "url": "https://form.naver.com/response/K03kpNT3INE",
+      "tags": [
+        "응모완료"
+      ]
+    },
+    {
+      "id": "sv-opera",
+      "cat": "gift",
+      "status": "done",
+      "title": "대구오페라하우스",
+      "meta": "[참여 이벤트 포함] 2026 SNS 만족도 조사",
+      "prize": "배민 상품권 1만 원 10명 · 커피 30명",
+      "deadline": "2026-12-13T23:59:00+09:00",
+      "deadlineLabel": "12/13 마감 · 발표 12/14",
+      "note": "응모 완료. 발표가 12/14라 그 주에 알려줄게.",
+      "url": "https://form.naver.com/response/FJiuGBYjWI0",
+      "tags": [
+        "응모완료",
+        "발표대기"
+      ]
+    },
+    {
+      "id": "sv-mfds",
+      "cat": "gift",
+      "status": "waiting",
+      "title": "식품의약품안전처 튼튼먹거리",
+      "meta": "매장 설문 · 인스타그램/페이스북 ID 필요",
+      "prize": "편의점 모바일쿠폰 5,000원 · 600명",
+      "deadline": "2026-12-04T23:59:00+09:00",
+      "deadlineLabel": "12/4 마감",
+      "note": "당첨 인원이 600명으로 가장 많아. 인스타나 페이스북 아이디만 알려주면 12/4까지 바로 넣을게.",
+      "url": "https://form.naver.com/response/KcfvdpYpFID",
+      "tags": [
+        "대기",
+        "ID 필요"
+      ]
+    },
+    {
+      "id": "np-balance",
+      "cat": "coin",
+      "status": "progress",
+      "title": "네이버페이 잔액 1,733원",
+      "meta": "12월에 329원 늘었어",
+      "deadline": null,
+      "deadlineLabel": "현재",
+      "note": "12/1 +316원, 12/2 +13원. 가입·알림 동의가 필요한 건은 빼고 클릭·조회만으로 받는 즉시적립만 챙겼어.",
+      "url": "https://pay.naver.com/",
+      "tags": [
+        "포인트"
+      ]
+    },
+    {
+      "id": "np-daily",
+      "cat": "coin",
+      "status": "progress",
+      "title": "매일 오전 10시 자동 적립",
+      "meta": "평일·주말 상관없이 매일",
+      "deadline": null,
+      "deadlineLabel": "매일 10:00",
+      "note": "내일부터 매일 10시에 돌아. 새로 적립된 게 있을 때만 알려줄게.",
+      "url": null,
+      "tags": [
+        "루틴"
+      ]
+    },
+    {
+      "id": "np-today",
+      "cat": "coin",
+      "status": "done",
+      "title": "오늘 적립 +13원 (9건)",
+      "meta": "5원·1원 클릭, 쇼핑라이브 위주",
+      "deadline": null,
+      "deadlineLabel": "12/2",
+      "note": "15원 캠페인은 캠페인당 1회라 어제 받은 건 다시 안 돼. 연금 혜택 20원은 12/8쯤 다시 열려.",
+      "url": null,
+      "tags": [
+        "적립완료"
+      ]
+    },
+    {
+      "id": "np-decide",
+      "cat": "coin",
+      "status": "waiting",
+      "title": "1원짜리 잔여 항목, 계속 챙길까?",
+      "meta": "하루 10~20원 수준",
+      "deadline": null,
+      "deadlineLabel": "네 결정",
+      "note": "쇼핑라이브·스토어 클릭처럼 건당 1원인 건 끝까지 돌릴지 정해줘. 계속이면 매일 마저 돌릴게.",
+      "url": null,
+      "tags": [
+        "결정 필요"
+      ]
+    },
+    {
+      "id": "bt-cellnb",
+      "cat": "beauty",
+      "status": "waiting",
+      "title": "셀앤비 무료샘플 8종",
+      "meta": "0원 + 배송비 3,000원 · 상시",
+      "deadline": null,
+      "deadlineLabel": "상시",
+      "note": "유황비누·수딩크림 등 8종 구성. 1인 1회만 받을 수 있어. 주문할지 말해주면 배송지 확인하고 넣을게.",
+      "url": "https://www.cellnb.com/goods/goods_view.php?goodsNo=1109160087",
+      "tags": [
+        "무료샘플",
+        "배송비만"
+      ]
+    },
+    {
+      "id": "bt-ballvic",
+      "cat": "beauty",
+      "status": "waiting",
+      "title": "볼빅 두피 맞춤 체험키트",
+      "meta": "2,500원(배송비 포함) · 상시",
+      "deadline": null,
+      "deadlineLabel": "상시",
+      "note": "남성/여성 두피 샴푸 7매 중 택1, 헤어팩도 있어. 오후 2시 이전 결제하면 당일 발송.",
+      "url": "https://ballvic.co.kr/product/%EB%B3%BC%EB%B9%85-%EB%91%90%ED%94%BC-%EB%A7%9E%EC%B6%A4-%EC%B2%B4%ED%97%98%ED%82%A4%ED%8A%B8/543/",
+      "tags": [
+        "무료샘플",
+        "배송비만"
+      ]
+    },
+    {
+      "id": "bt-hayan",
+      "cat": "beauty",
+      "status": "waiting",
+      "title": "하얀에스테틱 샘플 3~10종",
+      "meta": "배송비 3,500원 · 상시",
+      "deadline": null,
+      "deadlineLabel": "상시",
+      "note": "상떼·제네틱·재생크림·선크림 세트 중 고를 수 있어. 메모로 원하는 걸 따로 요청하는 것도 돼.",
+      "url": "https://hayan-cosmetic.com/product/%ED%95%98%EC%96%80%EC%97%90%EC%8A%A4%ED%85%8C%ED%8B%B1-%ED%99%94%EC%9E%A5%ED%92%88-%EB%AC%B4%EB%A3%8C-%EC%83%98%ED%94%8C-%EC%8B%A0%EC%B2%AD-%EC%B2%B4%ED%97%98%EB%B6%84/3257/",
+      "tags": [
+        "무료샘플",
+        "배송비만"
+      ]
+    },
+    {
+      "id": "bt-musinsa",
+      "cat": "beauty",
+      "status": "waiting",
+      "title": "무신사 니프니프 수딩 캄 앰플 50ml",
+      "meta": "0원 · 12/8까지 · 50명",
+      "deadline": "2026-12-08T23:59:00+09:00",
+      "deadlineLabel": "12/8(화)",
+      "note": "12/2 시작에 813명 지원(약 16:1)로 오늘 뜬 것 중 가장 유리해. 무신사 회원 레벨2 이상 + 사진 후기 필수.",
+      "url": "https://www.musinsa.com/preuser/main?category=BEAUTY",
+      "tags": [
+        "체험단",
+        "경쟁률 낮음"
+      ]
+    },
+    {
+      "id": "bt-drseed",
+      "cat": "beauty",
+      "status": "waiting",
+      "title": "네이버 닥터시드 블랙빈 비건 샴푸 1L",
+      "meta": "0원 · 12/8 23:59까지 · 100명",
+      "deadline": "2026-12-08T23:59:00+09:00",
+      "deadlineLabel": "12/8(화) 23:59",
+      "note": "발표 12/11 16:00. 알림받기·찜·인스타 아이디 댓글이 필요하고, 네이버 본인확인이 먼저야. 경쟁률 약 2:1로 낮은 편.",
+      "url": "https://shopping.naver.com/window/beauty/store/100095742/news/5003164562",
+      "tags": [
+        "체험단",
+        "본인확인 필요"
+      ]
+    },
+    {
+      "id": "bt-isntree",
+      "cat": "beauty",
+      "status": "waiting",
+      "title": "공짜닷컴 이즈앤트리 어니언 겔크림",
+      "meta": "0원 · 12/4까지 · 3명",
+      "deadline": "2026-12-04T23:59:00+09:00",
+      "deadlineLabel": "12/4(금)",
+      "note": "인스타그램 팔로우·좋아요·댓글 방식이야. 인스타 계정이 있으면 지금 바로 응모할 수 있어.",
+      "url": "https://0jja.com/free/beauty",
+      "tags": [
+        "체험단",
+        "인스타 필요"
+      ]
+    },
+    {
+      "id": "bt-amore",
+      "cat": "beauty",
+      "status": "done",
+      "title": "아모레몰 샘플키트",
+      "meta": "오늘은 신청 불가",
+      "deadline": null,
+      "deadlineLabel": "소진",
+      "note": "샘플키트는 혜택이 모두 소진됐고, 지금 뜬 체험단은 임산부 여성청결제라 해당 없어. 라네즈 피토알렉신 500명이 12/7에 열려.",
+      "url": "https://www.amoremall.com/kr/ko/display/beautyTester?displayMenuId=beautyTester",
+      "tags": [
+        "소진",
+        "12/7 재오픈"
+      ]
+    },
+    {
+      "id": "pc-none",
+      "cat": "parcel",
+      "status": "done",
+      "title": "지금 오는 택배 0건",
+      "meta": "도착 예정인 배송이 없어",
+      "deadline": null,
+      "deadlineLabel": "현재",
+      "note": "주문하면 운송장 번호를 넣어 두고 도착까지 여기서 따라갈게.",
+      "url": null,
+      "tags": [
+        "배송"
+      ]
+    },
+    {
+      "id": "pc-connect",
+      "cat": "parcel",
+      "status": "waiting",
+      "title": "쿠팡·지그재그·11번가 연결",
+      "meta": "연결하면 주문·배송·리뷰를 자동으로",
+      "deadline": null,
+      "deadlineLabel": "연결 대기",
+      "note": "셋 중 먼저 연결할 곳 하나만 골라줘. 로그인만 하면 주문내역과 배송 상태를 내가 계속 볼 수 있어.",
+      "url": null,
+      "tags": [
+        "연결 필요"
+      ]
+    },
+    {
+      "id": "pc-review",
+      "cat": "parcel",
+      "status": "done",
+      "title": "네이버 작성 가능한 리뷰 0건",
+      "meta": "구매확정된 2023년 쿠션은 대상 아님",
+      "deadline": null,
+      "deadlineLabel": "확인 완료",
+      "note": "10월 결제건은 편의점 현장결제라 리뷰 대상이 아니야. 지금은 쓸 리뷰가 없어.",
+      "url": "https://shopping.naver.com/my/writable-reviews",
+      "tags": [
+        "리뷰"
+      ]
+    },
+    {
+      "id": "pc-card",
+      "cat": "parcel",
+      "status": "waiting",
+      "title": "카드사·은행 무TM 이벤트",
+      "meta": "일시정지 중",
+      "deadline": null,
+      "deadlineLabel": "카드사 확인 대기",
+      "note": "쓰는 카드사·은행을 알려주면 매일 14:00에 웹에서 버튼 한 번으로 끝나는 이벤트만 골라 응모해.",
+      "url": null,
+      "tags": [
+        "결정 필요"
+      ]
+    },
+    {
+      "id": "in-kpass",
+      "cat": "window",
+      "status": "progress",
+      "title": "K-패스 청년 30% 환급",
+      "meta": "대중교통 30% · 상시",
+      "deadline": null,
+      "deadlineLabel": "상시",
+      "note": "만 19세면 청년 대상이야. 카드 발급 후 K-패스에 등록하면 버스·지하철 요금의 30%를 돌려받아.",
+      "url": null,
+      "tags": [
+        "교통",
+        "청년"
+      ]
+    },
+    {
+      "id": "in-clip",
+      "cat": "window",
+      "status": "waiting",
+      "title": "네이버 클립 수익화",
+      "meta": "어디까지 알아봤는지 알려줘",
+      "deadline": null,
+      "deadlineLabel": "네 결정",
+      "note": "클립 쇼핑과 크리에이터 어느 쪽을 원하는지에 따라 조건이 달라. 원하는 방식 말해주면 자격부터 정리할게.",
+      "url": null,
+      "tags": [
+        "부업"
+      ]
+    },
+    {
+      "id": "in-sidejob",
+      "cat": "window",
+      "status": "progress",
+      "title": "짬짬이 학생 부업",
+      "meta": "초기 자본 없이 시간 날 때",
+      "deadline": null,
+      "deadlineLabel": "상시",
+      "note": "수업 사이에 할 수 있는 후보를 정리해 뒀어. 어떤 종류(설문·리뷰·배달·과외)가 좋은지 말해주면 그쪽으로 좁힐게.",
+      "url": null,
+      "tags": [
+        "부업"
+      ]
+    },
+    {
+      "id": "in-vacation",
+      "cat": "window",
+      "status": "waiting",
+      "title": "겨울방학 계획",
+      "meta": "12/22부터 방학",
+      "deadline": null,
+      "deadlineLabel": "12/22 시작",
+      "note": "근로장학(취업지원센터·도서관)과 단기 알바 중 뭘 할지 정하면, 지원서와 일정까지 같이 준비할게.",
+      "url": null,
+      "tags": [
+        "방학"
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var DATA = null;
+  var SOURCE = "fallback";
+  var state = { cat: "all", status: "all", q: "" };
+  var STATUS_LABEL = { progress: "진행중", waiting: "대기", done: "완료" };
+  var STATUS_ORDER = { progress: 0, waiting: 1, done: 2 };
+  var CARDINALS = ["일", "월", "화", "수", "목", "금", "토"];
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function won(n) { return Number(n).toLocaleString("ko-KR"); }
+
+  /* ---------- date helpers (Asia/Seoul) ---------- */
+  var dayFmt = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" });
+  function dayKey(d) { return dayFmt.format(d); }
+  function keyParts(k) { var p = k.split("-"); return [Number(p[0]), Number(p[1]), Number(p[2])]; }
+  function daysLeft(iso) {
+    if (!iso) return null;
+    var t = new Date(iso);
+    if (isNaN(t.getTime())) return null;
+    var a = keyParts(dayKey(new Date()));
+    var b = keyParts(dayKey(t));
+    return Math.round((Date.UTC(b[0], b[1] - 1, b[2]) - Date.UTC(a[0], a[1] - 1, a[2])) / 86400000);
+  }
+  function todayLabel() {
+    var now = new Date();
+    var parts = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", month: "long", day: "numeric", weekday: "short" }).formatToParts(now);
+    var m = "", d = "", w = "";
+    parts.forEach(function (p) { if (p.type === "month") m = p.value; if (p.type === "day") d = p.value; if (p.type === "weekday") w = p.value; });
+    return m + " " + d + "일 (" + w + ")";
+  }
+
+  /* ---------- data ---------- */
+  function loadData() {
+    return fetch("data.json", { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    }).then(function (j) {
+      if (!j || !Array.isArray(j.items) || !j.items.length) throw new Error("empty");
+      return j;
+    });
+  }
+  function fallbackData() {
+    try { return JSON.parse($("#fallback-data").textContent); }
+    catch (e) { return { items: [], categories: [], summary: [], weather: {}, updatedLabel: "" }; }
+  }
+
+  function catOf(id) {
+    for (var i = 0; i < DATA.categories.length; i++) if (DATA.categories[i].id === id) return DATA.categories[i];
+    return { id: id, icon: "•", name: id, short: id, color: "#8E74C9", blurb: "" };
+  }
+  function openCount(catId) {
+    return DATA.items.filter(function (it) { return it.cat === catId && it.status !== "done"; }).length;
+  }
+  function doneCount(catId) {
+    return DATA.items.filter(function (it) { return it.cat === catId && it.status === "done"; }).length;
+  }
+  function metricOf(id) {
+    var list = DATA.summary || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function metricValue(id, unit) {
+    var m = metricOf(id);
+    if (!m || m.value === "auto") return "-";
+    return m.value + (unit || "");
+  }
+  function due7() {
+    return DATA.items.filter(function (it) {
+      if (it.status === "done" || !it.deadline) return false;
+      var d = daysLeft(it.deadline);
+      return d !== null && d >= 0 && d <= 7;
+    });
+  }
+  function nextDeadlineItem() {
+    var best = null, bestD = null;
+    DATA.items.forEach(function (it) {
+      if (it.status === "done" || !it.deadline) return;
+      var d = daysLeft(it.deadline);
+      if (d === null || d < 0) return;
+      if (bestD === null || d < bestD) { bestD = d; best = it; }
+    });
+    return best;
+  }
+
+  /* ---------- render: top ---------- */
+  function renderTop() {
+    $("#updated").textContent = DATA.updatedLabel ? "업데이트 " + DATA.updatedLabel : "업데이트 정보 없음";
+    $("#footUpdated").textContent = DATA.updatedLabel || "–";
+    $("#todayLabel").textContent = todayLabel();
+    var wx = DATA.weather || {};
+    var chip = $("#wxChip");
+    if (wx.nowC != null) {
+      chip.innerHTML = "☁️ " + esc(wx.nowC) + "° <i>" + esc(wx.lowC) + "~" + esc(wx.highC) + "°</i>";
+      chip.title = (wx.place || "") + " " + (wx.note || "");
+      $("#wxNote").textContent = (wx.note || "") + (wx.air ? " · " + wx.air.replace("미세먼지 ", "") : "");
+    }
+    var attr = $("#wxAttr");
+    if (wx.attributionHtml) {
+      attr.innerHTML = '<a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener noreferrer">&#xF8FF; Weather</a>'
+        + (wx.airAttributionHtml ? ' · <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener noreferrer">AirKorea</a>' : '');
+    }
+  }
+
+  function renderMetrics() {
+    var host = $("#metrics");
+    host.innerHTML = (DATA.summary || []).map(function (m) {
+      var value = m.value, sub = m.sub || "";
+      if (m.value === "auto") {
+        if (m.auto === "due7") {
+          var due = due7();
+          value = due.length ? String(due.length) : "0";
+          var nx = nextDeadlineItem();
+          if (nx) {
+            var d = daysLeft(nx.deadline);
+            var nm = nx.title.length > 16 ? nx.title.slice(0, 16) + "…" : nx.title;
+            sub = (d === 0 ? "오늘 " : d === 1 ? "내일 " : "D-" + d + " ") + nm;
+          } else {
+            sub = "급한 마감은 없어요";
+          }
+        } else { value = "–"; }
+      }
+      return '<div class="metric">'
+        + '<div class="lb">' + esc(m.label) + '</div>'
+        + '<div class="vl">' + esc(value) + (m.unit ? '<small>' + esc(m.unit) + '</small>' : '') + '</div>'
+        + '<div class="sb">' + esc(sub) + '</div>'
+        + '</div>';
+    }).join("");
+  }
+
+  function renderLegend() {
+    var host = $("#legend");
+    host.innerHTML = DATA.categories.map(function (c) {
+      var sub = "";
+      if (c.id === "gift") sub = doneCount(c.id) + "건 응모";
+      else if (c.id === "coin") sub = metricValue("point", "원");
+      else if (c.id === "parcel") sub = "배송 " + metricValue("parcel", "건");
+      else sub = openCount(c.id) + "개";
+      return '<button type="button" data-cat="' + c.id + '" aria-pressed="false" aria-label="' + esc(c.name) + ' ' + esc(sub) + '">'
+        + '<span class="ic" aria-hidden="true">' + c.icon + '</span>'
+        + '<span class="nm">' + esc(c.short) + '</span>'
+        + '<span class="ct">' + esc(sub) + '</span>'
+        + '</button>';
+    }).join("");
+  }
+
+  function renderStatus() {
+    var counts = { all: DATA.items.length, progress: 0, waiting: 0, done: 0 };
+    DATA.items.forEach(function (it) { counts[it.status] = (counts[it.status] || 0) + 1; });
+    var rows = [["all", "전체"], ["progress", "진행중"], ["waiting", "대기"], ["done", "완료"]];
+    $("#statusChips").innerHTML = rows.map(function (r) {
+      return '<button type="button" data-status="' + r[0] + '" aria-pressed="' + (state.status === r[0]) + '">'
+        + r[1] + '<b>' + (counts[r[0]] || 0) + '</b></button>';
+    }).join("");
+  }
+
+  function renderTabs() {
+    var all = '<button type="button" role="tab" data-cat="all" aria-selected="' + (state.cat === "all") + '">'
+      + '<span aria-hidden="true">🗂️</span>전체<span class="cnt">' + DATA.items.length + '</span></button>';
+    $("#tabs").innerHTML = all + DATA.categories.map(function (c) {
+      var total = DATA.items.filter(function (it) { return it.cat === c.id; }).length;
+      return '<button type="button" role="tab" data-cat="' + c.id + '" aria-selected="' + (state.cat === c.id) + '">'
+        + '<span aria-hidden="true">' + c.icon + '</span>' + esc(c.short)
+        + '<span class="cnt">' + total + '</span></button>';
+    }).join("");
+  }
+
+  /* ---------- render: list ---------- */
+  function matches(it) {
+    if (state.cat !== "all" && it.cat !== state.cat) return false;
+    if (state.status !== "all" && it.status !== state.status) return false;
+    if (state.q) {
+      var hay = [it.title, it.meta, it.note, it.prize, (it.tags || []).join(" "), catOf(it.cat).name].join(" ").toLowerCase();
+      if (hay.indexOf(state.q.toLowerCase()) < 0) return false;
+    }
+    return true;
+  }
+
+  function ddayPill(it) {
+    if (it.status === "done") return "";
+    var d = daysLeft(it.deadline);
+    if (d === null) return '<span class="pill dday cool">' + esc(it.deadlineLabel || "상시") + '</span>';
+    if (d < 0) return '<span class="pill dday cool">기간 지남</span>';
+    if (d === 0) return '<span class="pill dday">D-DAY</span>';
+    if (d === 1) return '<span class="pill dday">내일</span>';
+    return '<span class="pill dday ' + (d <= 3 ? "" : d <= 7 ? "warm" : "cool") + '">D-' + d + '</span>';
+  }
+
+  function card(it) {
+    var c = catOf(it.cat);
+    var title = esc(it.title);
+    var h3 = it.url
+      ? '<a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + title + ' ↗</a>'
+      : title;
+    var prize = it.prize ? '<p class="prize">🎁 ' + esc(it.prize) + '</p>' : '';
+    var note = it.note ? '<p class="note">' + esc(it.note) + '</p>' : '';
+    var st = it.statusLabel || STATUS_LABEL[it.status] || it.status;
+    var link = it.url
+      ? '<a class="link" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">바로가기 ↗</a>'
+      : '<span></span>';
+    return '<article class="item ' + (it.status === "done" ? "done" : "") + '" data-cat="' + esc(it.cat) + '" data-status="' + esc(it.status) + '" style="--cat:' + esc(c.color) + '">'
+      + '<div class="item-top">'
+      +   '<span class="cchip"><span class="dot"></span>' + c.icon + ' ' + esc(c.name) + '</span>'
+      +   '<span class="pills">' + ddayPill(it) + '<span class="pill st ' + (it.status === "done" ? "done" : "") + '">' + esc(st) + '</span></span>'
+      + '</div>'
+      + '<h3>' + h3 + '</h3>'
+      + '<p class="meta">' + esc(it.meta || "") + '</p>'
+      + prize + note
+      + '<div class="item-foot">'
+      +   '<span class="when">📅 <b>' + esc(it.deadlineLabel || "일정 없음") + '</b></span>'
+      +   link
+      + '</div>'
+      + '</article>';
+  }
+
+  function sorted(items) {
+    return items.slice().sort(function (a, b) {
+      var sa = STATUS_ORDER[a.status] == null ? 9 : STATUS_ORDER[a.status];
+      var sb = STATUS_ORDER[b.status] == null ? 9 : STATUS_ORDER[b.status];
+      if (sa !== sb) return sa - sb;
+      var da = a.deadline ? daysLeft(a.deadline) : null;
+      var db = b.deadline ? daysLeft(b.deadline) : null;
+      if (da === null && db === null) return 0;
+      if (da === null) return 1;
+      if (db === null) return -1;
+      if (da < 0 && db >= 0) return 1;
+      if (db < 0 && da >= 0) return -1;
+      return da - db;
+    });
+  }
+
+  function renderList() {
+    var host = $("#list");
+    var items = sorted(DATA.items.filter(matches));
+    var title = state.cat === "all" ? "전체" : catOf(state.cat).name;
+    $("#listTitle").textContent = title + (state.status === "all" ? "" : " · " + STATUS_LABEL[state.status]);
+    $("#listCount").textContent = items.length + "개";
+    if (!items.length) {
+      host.innerHTML = '<div class="empty">조건에 맞는 항목이 없어요.<br><b>' + esc(state.q || title) + '</b> 검색 결과가 비었어요.'
+        + '<br><button type="button" id="resetAll">필터 초기화</button></div>';
+      var r = $("#resetAll");
+      if (r) r.addEventListener("click", resetAll);
+      return;
+    }
+    host.innerHTML = items.map(card).join("");
+  }
+
+  function renderAll() {
+    renderMetrics();
+    renderLegend();
+    renderStatus();
+    renderTabs();
+    renderList();
+  }
+
+  /* ---------- interaction ---------- */
+  function pick(cat, scroll) {
+    state.cat = cat;
+    renderTabs();
+    renderLegend();
+    renderList();
+    $$(".legend button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.cat === cat)); });
+    var g = document.querySelector('.room .obj[data-cat="' + cat + '"]');
+    if (g) {
+      g.classList.remove("picked");
+      void g.getBoundingClientRect();
+      g.classList.add("picked");
+      setTimeout(function () { g.classList.remove("picked"); }, 950);
+    }
+    var c = catOf(cat);
+    var n = cat === "all" ? DATA.items.length : DATA.items.filter(function (it) { return it.cat === cat; }).length;
+    toast(c.icon + " " + c.name + " · " + n + "개");
+    if (scroll) {
+      var el = $("#controls");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    try {
+      if (history.replaceState) history.replaceState(null, "", cat === "all" ? location.pathname + location.search : "#" + cat);
+    } catch (err) {}
+  }
+
+  function setStatus(s) {
+    state.status = s;
+    renderStatus();
+    renderList();
+  }
+
+  function resetAll() {
+    state.cat = "all"; state.status = "all"; state.q = "";
+    $("#q").value = "";
+    $("#searchbox").classList.remove("has");
+    renderStatus(); renderTabs(); renderLegend(); renderList();
+    $$(".legend button").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+    try { if (history.replaceState) history.replaceState(null, "", location.pathname + location.search); } catch (err) {}
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2200);
+  }
+
+  /* ---------- theme ---------- */
+  function applyTheme(mode) {
+    document.documentElement.setAttribute("data-theme", mode);
+    $("#themeBtn").textContent = mode === "dark" ? "☀️" : "🌙";
+    var meta = $("#themeColor");
+    if (meta) meta.setAttribute("content", mode === "dark" ? "#141020" : "#F7F2FD");
+  }
+  function initTheme() {
+    var saved = null;
+    try { saved = localStorage.getItem("euncho-theme"); } catch (e) {}
+    var mode = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    applyTheme(mode);
+    return mode;
+  }
+
+  /* ---------- install ---------- */
+  function openModal() {
+    $("#modal").hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+  function closeModal() {
+    $("#modal").hidden = true;
+    document.body.style.overflow = "";
+  }
+  function maybeBanner() {
+    var standalone = window.navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+    var dismissed = false;
+    try { dismissed = localStorage.getItem("euncho-install-dismissed") === "1"; } catch (e) {}
+    var ua = navigator.userAgent || "";
+    var phone = /iPhone|iPad|iPod|Android/i.test(ua);
+    if (!standalone && !dismissed && phone) $("#installBanner").hidden = false;
+  }
+
+  /* ---------- boot ---------- */
+  function wire() {
+    $("#themeBtn").addEventListener("click", function () {
+      var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try { localStorage.setItem("euncho-theme", next); } catch (e) {}
+    });
+    $("#installBtn").addEventListener("click", openModal);
+    $("#bannerGo").addEventListener("click", openModal);
+    $("#bannerClose").addEventListener("click", function () {
+      $("#installBanner").hidden = true;
+      try { localStorage.setItem("euncho-install-dismissed", "1"); } catch (e) {}
+    });
+    $("#modalX").addEventListener("click", closeModal);
+    $("#modalOk").addEventListener("click", closeModal);
+    $("#scrim").addEventListener("click", closeModal);
+    $("#modalCopy").addEventListener("click", function () {
+      var url = location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { toast("링크를 복사했어요"); }, function () { toast(url); });
+      } else { toast(url); }
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
+
+    $("#refreshBtn").addEventListener("click", function () {
+      var btn = this;
+      btn.classList.add("spin");
+      loadData().then(function (j) {
+        DATA = j; SOURCE = "live";
+        $("#sourceNote").textContent = "data.json · 실시간";
+        renderTop(); renderAll();
+        toast("최신 데이터로 채웠어요");
+      }).catch(function () {
+        toast("새 데이터를 못 불러왔어요 · 지금 화면 유지");
+      }).then(function () { setTimeout(function () { btn.classList.remove("spin"); }, 500); });
+    });
+
+    // filters
+    document.addEventListener("click", function (e) {
+      var tab = e.target.closest("#tabs [data-cat]");
+      if (tab) { pick(tab.dataset.cat, false); return; }
+      var leg = e.target.closest("#legend [data-cat]");
+      if (leg) { pick(leg.dataset.cat, true); return; }
+      var st = e.target.closest("#statusChips [data-status]");
+      if (st) { setStatus(st.dataset.status); return; }
+    });
+
+    // room objects
+    $$(".room .obj").forEach(function (g) {
+      g.setAttribute("role", "button");
+      g.addEventListener("click", function () { pick(g.dataset.cat, true); });
+      g.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(g.dataset.cat, true); }
+      });
+    });
+
+    // search
+    var timer = null;
+    $("#q").addEventListener("input", function () {
+      var v = this.value.trim();
+      $("#searchbox").classList.toggle("has", v.length > 0);
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        state.q = v;
+        if (v && state.cat !== "all") {
+          state.cat = "all";
+          renderTabs();
+          $$(".legend button").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+        }
+        renderList();
+      }, 120);
+    });
+    $("#clearQ").addEventListener("click", function () {
+      $("#q").value = ""; state.q = ""; $("#searchbox").classList.remove("has"); renderList(); $("#q").focus();
+    });
+
+    // deep link
+    var hash = (location.hash || "").replace("#", "");
+    if (hash && DATA.categories.some(function (c) { return c.id === hash; })) {
+      state.cat = hash;
+      renderTabs(); renderLegend(); renderList();
+      $$(".legend button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.cat === hash)); });
+    }
+  }
+
+  function boot() {
+    var mode = initTheme();
+    DATA = fallbackData();
+    renderTop();
+    renderAll();
+    wire();
+    maybeBanner();
+
+    loadData().then(function (j) {
+      DATA = j; SOURCE = "live";
+      $("#sourceNote").textContent = "data.json · 실시간";
+      renderTop(); renderAll();
+    }).catch(function () {
+      SOURCE = "fallback";
+      $("#sourceNote").textContent = "내장 데이터 (파일로 열었어요)";
+      renderTop(); renderAll();
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
