@@ -2,19 +2,19 @@
   "schemaVersion": 1,
   "owner": "은총",
   "appName": "은쵸 보드",
-  "updatedAt": "2026-12-03T06:23:00+09:00",
-  "updatedLabel": "12월 3일 (목) 오전 6시 23분",
+  "updatedAt": "2026-12-04T06:25:00+09:00",
+  "updatedLabel": "12월 4일 (금) 오전 6시 25분",
   "nextUpdateLabel": "내일 아침 브리핑에 맞춰 다시 채워질 거예요",
   "weather": {
     "place": "부산",
-    "nowC": 14,
-    "highC": 19,
-    "lowC": 10,
-    "condition": "흐림",
-    "note": "오전 6~9시 비 강수 75% · 낮 맑음",
-    "air": "미세먼지 좋음 · PM10 10 · PM2.5 9㎍/㎥",
+    "nowC": 9,
+    "highC": 16,
+    "lowC": 9,
+    "condition": "맑음",
+    "note": "하루 종일 맑음 · 비 소식 없어",
+    "air": "미세먼지 좋음 · PM10 24 · PM2.5 15㎍/㎥",
     "attributionHtml": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)",
-    "airAttributionHtml": "[AirKorea · 한국환경공단](https://www.airkorea.co.kr/)"
+    "airAttributionHtml": "[AirKorea · 한국환경공단](https://www.airkorea.or.kr/)"
   },
   "summary": [
     {
@@ -23,12 +23,12 @@
       "value": "auto",
       "auto": "due7",
       "unit": "건",
-      "sub": "가장 급한 건 오늘 17:00 취업지원센터 근로"
+      "sub": "가장 급한 건 12/7 17:00 도서관 근로"
     },
     {
       "id": "survey",
       "label": "기프티콘 설문",
-      "value": "15",
+      "value": "19",
       "unit": "건 응모",
       "sub": "다음 발표 12/9 · 대기 1건"
     },
@@ -37,7 +37,7 @@
       "label": "네이버페이",
       "value": "1,733",
       "unit": "원",
-      "sub": "12월 +329원"
+      "sub": "12/3은 로그아웃으로 적립 0원"
     },
     {
       "id": "parcel",
@@ -107,12 +107,12 @@
     {
       "id": "dit-work-career",
       "cat": "desk",
-      "status": "progress",
+      "status": "done",
       "title": "동계방학 취업지원센터 국가근로",
-      "meta": "방문접수 · 1명 · 진리관 1층 051-860-3075",
+      "meta": "12/3 17:00 방문접수 마감",
       "deadline": "2026-12-03T17:00:00+09:00",
-      "deadlineLabel": "오늘(12/3) 17:00 마감",
-      "note": "오늘 17:00까지 진리관 1층 취업지원센터 방문접수야. 2026-2학기 국가근로 신청자 중 소득 9분위 이내·직전학기 백분위 70점 이상. 근로는 12/22부터, 결과는 12/4 이후 개별 통보.",
+      "deadlineLabel": "12/3 마감",
+      "note": "12/3 17:00에 방문접수가 끝났어. 결과는 12/4 이후 개별 통보야.",
       "url": "https://www.dit.ac.kr/kr/index.php?pCode=scholarship&mode=view&idx=17936",
       "tags": [
         "근로",
@@ -128,7 +128,7 @@
       "meta": "12/1~12/7 09:00~17:00 방문 · 1명",
       "deadline": "2026-12-07T17:00:00+09:00",
       "deadlineLabel": "12/7(월) 17:00",
-      "note": "정보관 3층 도서관 아레테홀 051-860-3063. 성적 70점 이상·소득 0~9구간, 근로는 12/22~2027-02-28.",
+      "note": "12/1~12/7 09:00~17:00 방문접수, 정보관 3층 도서관 아레테홀 051-860-3063. 성적 70점 이상·소득 0~9구간, 근로는 12/22~2027-02-28, 결과는 12/8 이후 개별 연락.",
       "url": "https://www.dit.ac.kr/kr/index.php?pCode=scholarship&mode=view&idx=17943",
       "tags": [
         "근로",
@@ -140,10 +140,10 @@
       "cat": "desk",
       "status": "progress",
       "title": "DIT교수학습개발센터·상담실 동계근로",
-      "meta": "12/4~12/10 17:00 방문접수 · 1명 · 산학관 307호",
+      "meta": "오늘(12/4)~12/10 17:00 방문접수 · 1명 · 산학관 307호",
       "deadline": "2026-12-10T17:00:00+09:00",
-      "deadlineLabel": "12/10(목) 17:00",
-      "note": "어제 새로 올라온 공고야. 근로는 12/21~2027-02-26, 결과는 12/14 개별 통보. 접수·문의 051-860-3147, 자격은 2026-2학기 국가근로 신청자 중 소득 9구간 이내·직전학기 70점 이상(첫 학기 예외).",
+      "deadlineLabel": "오늘부터 접수 · 12/10(목) 17:00",
+      "note": "오늘부터 방문접수 시작이야. 산학관 307호 051-860-3147. 근로는 12/21~2027-02-26, 결과는 12/14 개별 통보. 자격은 2026-2학기 국가근로 신청자 중 소득 9구간 이내·직전학기 70점 이상.",
       "url": "https://www.dit.ac.kr/kr/index.php?pCode=scholarship&mode=view&idx=17961",
       "tags": [
         "근로",
@@ -183,16 +183,16 @@
     {
       "id": "culture-pass",
       "cat": "desk",
-      "status": "waiting",
+      "status": "done",
       "title": "청년 문화예술패스 (경남 2회차)",
-      "meta": "비수도권 20만 원 · 결제 12/31까지",
-      "deadline": "2026-12-10T23:59:00+09:00",
-      "deadlineLabel": "12/10(목)",
-      "note": "12/2 16:00 공지 기준 경남에서는 양산·하동만 마감됐고 나머지 시·군은 아직 열려 있어(선착순이라 예산 소진 시 조기 마감). 사이트 회원가입+본인인증이 남아 있어(네이버 간편로그인은 '등록된 계정 없음') 내가 끝낼 수 없는 단계야.",
+      "meta": "2회차 표 기준 통영 12/3·부산 11/23 마감",
+      "deadline": "2026-12-03T12:56:00+09:00",
+      "deadlineLabel": "마감",
+      "note": "2회차 발급 표에서 통영시는 12/3 12:56, 부산은 11/23에 마감으로 바뀌었어. 신청은 주민등록지 지자체 기준이라 이 두 곳은 이번에 쓸 수 없어. 다음 발급 공지가 나오면 알려줄게.",
       "url": "https://youthculturepass.or.kr/",
       "tags": [
         "청년지원",
-        "본인인증 필요"
+        "마감"
       ]
     },
     {
@@ -571,6 +571,66 @@
       ]
     },
     {
+      "id": "sv-ulsan",
+      "cat": "gift",
+      "status": "done",
+      "title": "울산광역시",
+      "meta": "2026년 울산시정 베스트5 설문조사",
+      "prize": "모바일 상품권 1만 원 · 100명",
+      "deadline": "2026-12-04T23:59:00+09:00",
+      "deadlineLabel": "12/4 마감",
+      "note": "12/3 응모 완료(접수번호 6076B7FA03B33485).",
+      "url": "https://se-form.semakers.kr/?survey=0228cfca-2321-4cae-ac29-7af93947fec0",
+      "tags": [
+        "응모완료"
+      ]
+    },
+    {
+      "id": "sv-unikorea",
+      "cat": "gift",
+      "status": "done",
+      "title": "통일부 북한정보포털",
+      "meta": "2026년 북한정보포털 설문조사",
+      "prize": "모바일 상품권 · 300명",
+      "deadline": "2026-12-04T23:59:00+09:00",
+      "deadlineLabel": "12/4 마감",
+      "note": "12/3 응모 완료. 완료 화면까지 확인했어.",
+      "url": "https://nkinfo.unikorea.go.kr/nkp/main/portalMain.do",
+      "tags": [
+        "응모완료"
+      ]
+    },
+    {
+      "id": "sv-kpipa",
+      "cat": "gift",
+      "status": "done",
+      "title": "한국출판문화산업진흥원",
+      "meta": "2026년 출판N 독자 만족도 조사",
+      "prize": "투썸플레이스 기프티콘 · 30명",
+      "deadline": "2026-12-06T23:59:00+09:00",
+      "deadlineLabel": "12/6 마감",
+      "note": "12/3 응모 완료. 완료 화면까지 확인했어.",
+      "url": "https://form.naver.com/response/A8BaJ0ZZlk4",
+      "tags": [
+        "응모완료"
+      ]
+    },
+    {
+      "id": "sv-koem",
+      "cat": "gift",
+      "status": "done",
+      "title": "해양환경공단",
+      "meta": "2026 ESG 경영 실천 이해관계자 설문조사",
+      "prize": "메가커피 기프티콘 · 200명",
+      "deadline": "2026-12-04T23:59:00+09:00",
+      "deadlineLabel": "12/4 마감",
+      "note": "12/3 응모 완료. 완료 화면까지 확인했어.",
+      "url": "https://ko.surveymonkey.com/r/FBVJMMZ",
+      "tags": [
+        "응모완료"
+      ]
+    },
+    {
       "id": "sv-mfds",
       "cat": "gift",
       "status": "waiting",
@@ -591,10 +651,10 @@
       "cat": "coin",
       "status": "progress",
       "title": "네이버페이 잔액 1,733원",
-      "meta": "12월에 329원 늘었어",
+      "meta": "12월에 329원 늘었어 · 잔액은 미검증",
       "deadline": null,
       "deadlineLabel": "현재",
-      "note": "12/1 +316원, 12/2 +13원. 가입·알림 동의가 필요한 건은 빼고 클릭·조회만으로 받는 즉시적립만 챙겼어.",
+      "note": "12/1 +316원, 12/2 +13원. 12/3은 브라우저가 로그아웃 상태라 적립을 못 했고 잔액도 확인하지 못했어(1,733원 그대로일 것으로 봄). 다시 로그인하면 이어갈게.",
       "url": "https://pay.naver.com/",
       "tags": [
         "포인트"
@@ -626,6 +686,20 @@
       "url": null,
       "tags": [
         "적립완료"
+      ]
+    },
+    {
+      "id": "np-dec3",
+      "cat": "coin",
+      "status": "done",
+      "title": "12/3 적립 0원 (로그아웃)",
+      "meta": "세션이 풀려 있어 적립 못 했어",
+      "deadline": null,
+      "deadlineLabel": "12/3",
+      "note": "포인트 페이지가 로그인 화면으로 넘어가서 확인·적립을 못 했어. 로그인만 풀리면 다시 돌릴게.",
+      "url": null,
+      "tags": [
+        "적립없음"
       ]
     },
     {
@@ -692,10 +766,10 @@
       "cat": "beauty",
       "status": "waiting",
       "title": "공식몰 배송비딜 4곳",
-      "meta": "라로슈포제·무스텔라·지베르니&아크웰·쁘리마쥬",
+      "meta": "라로슈포제·무스텔라·쁘리마쥬·볼빅",
       "deadline": null,
       "deadlineLabel": "상시 (쁘리마쥬 12/31까지)",
-      "note": "라로슈포제와 무스텔라는 0원+배송비 3,000원(신규회원 30일 이내 조건), 지베르니&아크웰은 회원 로그인 후 0원+배송비 3,000원, 쁘리마쥬는 0원에 우편 발송이고 12/31까지야. 하나 고르면 배송지 확인하고 넣을게.",
+      "note": "오늘 확인하니 라로슈포제·무스텔라는 0원+배송비 3,000원(신규회원 30일 이내), 쁘리마쥬는 0원 우편발송(12/31까지), 볼빅은 2,500원에 구매 버튼이 열려 있었어. 하나 고르면 배송지 확인하고 넣을게.",
       "url": "https://www.larocheposay.co.kr/product/view/4851.do",
       "tags": [
         "무료샘플",
@@ -705,12 +779,12 @@
     {
       "id": "bt-0jja-today",
       "cat": "beauty",
-      "status": "waiting",
+      "status": "done",
       "title": "공짜닷컴 오늘 마감 4건",
-      "meta": "인스타 팔로우·댓글 응모 · 12/3 마감",
+      "meta": "12/3 마감 · 인스타 응모형",
       "deadline": "2026-12-03T23:59:00+09:00",
-      "deadlineLabel": "오늘(12/3) 마감",
-      "note": "프라이웰 오일+크림 3명, 아이레놀 쌩얼크림 5명, 제주소녀 연말선물 13명, 올리브영 상품권(3만 원 3명·3천 원 100명). 인스타 계정만 있으면 오늘 안에 바로 응모할 수 있어.",
+      "deadlineLabel": "12/3 마감",
+      "note": "12/3로 마감됐어. 인스타 계정 없이는 응모가 안 되는 방식이라 이번엔 못 넣었어.",
       "url": "https://0jja.com/free/beauty",
       "tags": [
         "체험단",
@@ -755,9 +829,86 @@
       "title": "공짜닷컴 이즈앤트리 어니언 겔크림",
       "meta": "0원 · 12/4까지 · 3명",
       "deadline": "2026-12-04T23:59:00+09:00",
-      "deadlineLabel": "12/4(금)",
+      "deadlineLabel": "오늘(12/4) 마감",
       "note": "인스타그램 팔로우·좋아요·댓글 방식이야. 인스타 계정이 있으면 지금 바로 응모할 수 있어.",
       "url": "https://0jja.com/free/beauty",
+      "tags": [
+        "체험단",
+        "인스타 필요"
+      ]
+    },
+    {
+      "id": "bt-amos",
+      "cat": "beauty",
+      "status": "waiting",
+      "title": "아모스 프로페셔널 헤어케어 2종",
+      "meta": "공짜닷컴 · 5명 · 인스타 댓글",
+      "deadline": "2026-12-04T23:59:00+09:00",
+      "deadlineLabel": "오늘(12/4) 마감",
+      "note": "영상 보고 헤어스타일 댓글 다는 방식이야. 인스타 계정이 있으면 오늘 안에 바로 넣을 수 있어.",
+      "url": "https://0jja.com/gongzza/16063",
+      "tags": [
+        "체험단",
+        "인스타 필요",
+        "오늘 마감"
+      ]
+    },
+    {
+      "id": "bt-tofu",
+      "cat": "beauty",
+      "status": "waiting",
+      "title": "두부약사 생일 기념 이벤트",
+      "meta": "공짜닷컴 · 25명 · 인스타 댓글",
+      "deadline": "2026-12-04T23:59:00+09:00",
+      "deadlineLabel": "오늘(12/4) 마감",
+      "note": "팔로우·저장·좋아요·댓글이야. 당첨 인원이 25명이라 경쟁이 낮은 편이야.",
+      "url": "https://0jja.com/gongzza/14003",
+      "tags": [
+        "체험단",
+        "인스타 필요",
+        "오늘 마감"
+      ]
+    },
+    {
+      "id": "bt-beyond",
+      "cat": "beauty",
+      "status": "waiting",
+      "title": "비욘드 핸드크림 기획세트",
+      "meta": "공짜닷컴 · 3명 · 인스타 스토리 공유",
+      "deadline": "2026-12-07T23:59:00+09:00",
+      "deadlineLabel": "12/7(월)까지",
+      "note": "팔로우·좋아요·댓글에 스토리 공유까지 해야 해.",
+      "url": "https://0jja.com/gongzza/16092",
+      "tags": [
+        "체험단",
+        "인스타 필요"
+      ]
+    },
+    {
+      "id": "bt-reatoll",
+      "cat": "beauty",
+      "status": "waiting",
+      "title": "리아톨 듀웨이브 크림 50ml 평가단",
+      "meta": "글로우픽 · 30명 · 12/10까지",
+      "deadline": "2026-12-10T23:59:00+09:00",
+      "deadlineLabel": "12/10(수)까지",
+      "note": "발표 12/9, 리뷰 마감 12/23. 6개월 안에 리뷰를 10개 이상 쓴 사람만 신청할 수 있어서 지금은 조건 확인이 먼저야.",
+      "url": "https://0jja.com/gongzza/15965",
+      "tags": [
+        "체험단",
+        "조건 확인"
+      ]
+    },
+    {
+      "id": "bt-blessmoon",
+      "cat": "beauty",
+      "status": "waiting",
+      "title": "블레스문 립스틱",
+      "meta": "공짜닷컴 · 5명(1인 2개) · 인스타 댓글",
+      "deadline": "2026-12-10T23:59:00+09:00",
+      "deadlineLabel": "12/10(수)까지",
+      "note": "팔로우·좋아요·댓글이야. 1인 2개까지 받아.",
+      "url": "https://0jja.com/gongzza/16036",
       "tags": [
         "체험단",
         "인스타 필요"
@@ -768,10 +919,10 @@
       "cat": "beauty",
       "status": "done",
       "title": "아모레몰 샘플키트",
-      "meta": "오늘은 신청 불가",
+      "meta": "품절 · 12/10 재입고 예정",
       "deadline": null,
-      "deadlineLabel": "소진",
-      "note": "샘플키트는 혜택이 모두 소진됐고, 지금 뜬 체험단은 임산부 여성청결제라 해당 없어. 라네즈 피토알렉신 500명이 12/7에 열려.",
+      "deadlineLabel": "12/10 재입고",
+      "note": "샘플키트는 재고가 소진돼 12/10 재입고 후 다시 열려. 지금 뜬 체험단은 여성청결제라 모집이 끝난 상태야(후기등록중).",
       "url": "https://www.amoremall.com/kr/ko/display/beautyTester?displayMenuId=beautyTester",
       "tags": [
         "소진",
@@ -885,7 +1036,7 @@
       "meta": "12/22부터 방학",
       "deadline": null,
       "deadlineLabel": "12/22 시작",
-      "note": "근로장학(취업지원센터·도서관)과 단기 알바 중 뭘 할지 정하면, 지원서와 일정까지 같이 준비할게.",
+      "note": "근로장학(도서관·교수학습개발센터)과 단기 알바 중 뭘 할지 정하면, 지원서와 일정까지 같이 준비할게.",
       "url": null,
       "tags": [
         "방학"
